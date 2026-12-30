@@ -1,9 +1,95 @@
 
+/* =====================================
+   TECHSACH FONTS
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Montserrat Regular */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Montserrat SemiBold */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Montserrat Bold */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Montserrat Black */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cinzel Regular */
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/Cinzel-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cinzel Bold */
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/Cinzel-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cinzel Black */
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/Cinzel-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================
+   ROOT VARIABLES
+===================================== */
+
 :root {
+  /* Font families */
+  --font-sans: "Montserrat", sans-serif;
+  --font-heading: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Admin theme */
   --admin-primary: #171A2B;
   --admin-secondary: #343B68;
   --admin-accent: #7765D8;
@@ -14,6 +100,10 @@
   --admin-text: #25283A;
   --admin-muted: #85899B;
 }
+
+/* =====================================
+   GLOBAL RESET
+===================================== */
 
 * {
   box-sizing: border-box;
@@ -32,6 +122,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -58,6 +149,10 @@ img {
   max-width: 100%;
 }
 
+/* =====================================
+   GLOBAL TYPOGRAPHY
+===================================== */
+
 h1,
 h2,
 h3,
@@ -66,10 +161,10 @@ h5,
 h6 {
   margin: 0;
   color: var(--brand-teal);
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 
 p,
@@ -84,6 +179,10 @@ pre,
   font-family: var(--font-mono);
 }
 
+/* =====================================
+   CONTAINER
+===================================== */
+
 .container-main {
   width: min(1240px, calc(100% - 40px));
   margin-inline: auto;
@@ -93,7 +192,9 @@ pre,
   padding-block: 90px;
 }
 
-/* Brand helpers */
+/* =====================================
+   BRAND HELPERS
+===================================== */
 
 .brand-primary {
   color: var(--brand-teal);
@@ -111,7 +212,9 @@ pre,
   background: var(--brand-teal);
 }
 
-/* White page backgrounds */
+/* =====================================
+   WHITE PAGE BACKGROUNDS
+===================================== */
 
 .section-bg-1,
 .section-bg-2,
@@ -122,13 +225,17 @@ pre,
   background: #FFFFFF;
 }
 
-/* Premium card hover */
+/* =====================================
+   PREMIUM CARD HOVER
+===================================== */
 
 .premium-card {
   border: 1px solid var(--border);
   background: #FFFFFF;
   box-shadow: 0 12px 35px rgba(6, 43, 45, 0.055);
-  transition: transform 300ms ease, box-shadow 300ms ease,
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
     border-color 300ms ease;
 }
 
@@ -138,28 +245,9 @@ pre,
   box-shadow: 0 22px 50px rgba(6, 43, 45, 0.12);
 }
 
-/* Buttons */
-
-.premium-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: 999px;
-  background: var(--brand-teal);
-  color: #FFFFFF;
-  font-weight: 700;
-  transition: all 300ms ease;
-  box-shadow: 0 10px 25px rgba(6, 43, 45, 0.16);
-}
-
-.premium-button:hover {
-  transform: translateY(-3px);
-  background: var(--brand-red);
-  box-shadow: 0 15px 30px rgba(215, 25, 50, 0.2);
-}
-
-/* Form fields */
+/* =====================================
+   FORM FIELDS
+===================================== */
 
 input,
 textarea,
@@ -179,17 +267,24 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(6, 43, 45, 0.08);
 }
 
+/* =====================================
+   TEXT SELECTION
+===================================== */
+
 ::selection {
   background: var(--brand-teal);
   color: #FFFFFF;
 }
 
-/* Entrance animation */
+/* =====================================
+   ENTRANCE ANIMATIONS
+===================================== */
 
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
@@ -199,6 +294,7 @@ select:focus {
   0%, 100% {
     opacity: 0.65;
   }
+
   50% {
     opacity: 1;
   }
@@ -212,6 +308,10 @@ select:focus {
   animation: pulse-soft 3s ease-in-out infinite;
 }
 
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -222,6 +322,10 @@ select:focus {
   }
 }
 
+/* =====================================
+   RESPONSIVE CONTAINER
+===================================== */
+
 @media (max-width: 768px) {
   .container-main {
     width: calc(100% - 32px);
@@ -231,12 +335,6 @@ select:focus {
     padding-block: 60px;
   }
 }
-
-
-
-
-
-
 
 /* =====================================
    FREELANCER SACHIN PREMIUM BUTTON
@@ -280,12 +378,14 @@ select:focus {
   position: absolute;
   inset: 0;
   z-index: -1;
+
   background: linear-gradient(
     110deg,
     #003B38 0%,
     #064D49 55%,
     #172B66 100%
   );
+
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -299,6 +399,7 @@ select:focus {
 .premium-button-icon {
   position: relative;
   z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -321,6 +422,7 @@ select:focus {
 
 .premium-button:hover {
   transform: translateY(-3px);
+
   box-shadow:
     0 13px 30px rgba(0, 45, 42, 0.23),
     0 0 0 4px rgba(0, 59, 56, 0.06);
@@ -344,7 +446,9 @@ select:focus {
   outline-offset: 4px;
 }
 
-/* Smaller screens */
+/* =====================================
+   PREMIUM BUTTON RESPONSIVE
+===================================== */
 
 @media (max-width: 768px) {
   .premium-button {
