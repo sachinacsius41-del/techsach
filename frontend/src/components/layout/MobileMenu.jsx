@@ -25,213 +25,309 @@ export default function MobileMenu({
       if (event.key === "Escape") onClose?.();
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open, onClose]);
 
-  const handleClose = () => {
-    onClose?.();
-  };
+  const handleClose = () => onClose?.();
 
   return (
     <>
+      <style>{`
+        @keyframes bottomReceiptOpen {
+          0% {
+            opacity: 0;
+            transform: translateY(45px);
+            clip-path: inset(100% 0 0 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+            clip-path: inset(0 0 0 0);
+          }
+        }
+
+        @keyframes bottomReceiptItem {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .bottom-receipt {
+          opacity: 0;
+          transform: translateY(45px);
+          clip-path: inset(100% 0 0 0);
+        }
+
+        .bottom-receipt.receipt-open {
+          animation: bottomReceiptOpen 750ms cubic-bezier(.16,1,.3,1) forwards;
+        }
+
+        .bottom-receipt-item {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        .receipt-open .bottom-receipt-item {
+          animation: bottomReceiptItem 450ms cubic-bezier(.22,1,.36,1) forwards;
+        }
+
+        .bottom-receipt-tear {
+          background-color: #0A292B;
+          background-image: radial-gradient(
+            circle at 7px 0,
+            transparent 6px,
+            #0A292B 6.5px
+          );
+          background-size: 14px 14px;
+          background-position: 0 0;
+          background-repeat: repeat-x;
+        }
+
+        .bottom-receipt-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255,255,255,.18) transparent;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bottom-receipt,
+          .bottom-receipt.receipt-open,
+          .receipt-open .bottom-receipt-item {
+            animation: none !important;
+            opacity: 1;
+            transform: none;
+            clip-path: none;
+          }
+        }
+      `}</style>
+
       {/* BACKDROP */}
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-[99] bg-[#071D1F]/55 backdrop-blur-sm transition-all duration-500 md:hidden ${
+        className={`fixed inset-0 z-[99] bg-[#071D1F]/65 backdrop-blur-sm transition-all duration-500 md:hidden ${
           open
             ? "visible opacity-100"
-            : "invisible pointer-events-none opacity-0"
+            : "pointer-events-none invisible opacity-0"
         }`}
       />
 
-      {/* PREMIUM SIDE MENU */}
+      {/* BOTTOM RECEIPT MENU */}
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        className={`fixed right-0 top-0 z-[100] flex h-[100dvh] w-1/2 max-w-[420px] flex-col overflow-hidden border-l border-[#456365]/50 bg-gradient-to-br from-[#0B3032] via-[#082729] to-[#061D1F] shadow-[-25px_0_70px_rgba(0,0,0,0.28)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+        className={`fixed bottom-2 left-2 right-2 z-[100] mx-auto flex max-h-[88dvh] w-auto max-w-[480px] flex-col overflow-hidden rounded-2xl border border-[#456365]/60 bg-[#082729] shadow-[0_-15px_70px_rgba(0,0,0,0.4)] transition-[opacity,transform] duration-300 md:hidden ${
           open
-            ? "translate-x-0 scale-100 opacity-100"
-            : "pointer-events-none translate-x-full scale-[0.97] opacity-80"
+            ? "translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none translate-y-8 scale-[0.98] opacity-0"
         }`}
       >
-        {/* DECORATIVE BACKGROUND */}
-        <div className="pointer-events-none absolute -right-20 top-24 h-48 w-48 rounded-full border border-white/[0.06]" />
-        <div className="pointer-events-none absolute -right-12 top-32 h-32 w-32 rounded-full border border-white/[0.05]" />
-        <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#D71932]/[0.07] blur-3xl" />
+        {/* FULL LOGO HEADER */}
+        <div className="relative shrink-0 border-b border-white/10 bg-gradient-to-b from-[#123A3C] to-[#092729] px-4 py-2.5">
+          <div className="flex items-center justify-center">
+            <Link
+              to="/"
+              onClick={handleClose}
+              tabIndex={open ? 0 : -1}
+              aria-label="TECHSACH home"
+              className="flex h-[75px] flex-1 items-center justify-center"
+            >
+              <img
+                src={logo}
+                alt="TECHSACH"
+                className="h-[72px] w-auto max-w-[240px] object-contain"
+              />
+            </Link>
 
-      {/* HEADER */}
-<div className="relative z-10 flex h-[76px] shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 sm:px-5">
-  <Link
-  to="/"
-  onClick={handleClose}
-  tabIndex={open ? 0 : -1}
-  aria-label="Techsach home"
-  className="flex h-[130px] min-w-0 flex-1 items-center overflow-hidden"
->
-  <img
-    src={logo}
-    alt="Techsach"
-    className="h-[120px] w-auto max-w-full object-contain object-left transition-transform duration-300 hover:scale-[1.03]"
-  />
-</Link>
-
-  <button
-    type="button"
-    onClick={handleClose}
-    aria-label="Close navigation"
-    tabIndex={open ? 0 : -1}
-    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-white transition-all duration-300 hover:rotate-90 hover:border-[#FF7885]/60 hover:bg-[#D71932]"
-  >
-    <X size={18} />
-  </button>
-</div>
-
-        {/* SCROLLABLE CONTENT */}
-        <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-7 pt-6 sm:px-5">
-          {/* SECTION LABEL */}
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#FF8994] sm:text-[10px]">
-              Explore
-            </p>
-
-            <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
-
-            <span className="font-mono text-[9px] text-white/40">
-              MENU / 06
-            </span>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close navigation"
+              tabIndex={open ? 0 : -1}
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-white transition-all duration-300 hover:rotate-90 hover:border-[#FF7885]/60 hover:bg-[#D71932]"
+            >
+              <X size={18} />
+            </button>
           </div>
+        </div>
 
-          {/* NAVIGATION */}
-          <nav aria-label="Mobile navigation" className="space-y-2">
-            {links.map((item, index) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                onClick={handleClose}
-                tabIndex={open ? 0 : -1}
-                style={{
-                  transitionDelay: open
-                    ? `${150 + index * 65}ms`
-                    : "0ms",
-                }}
-                className={({ isActive }) =>
-                  `group relative flex min-w-0 items-center justify-between gap-1 overflow-hidden rounded-xl border px-2 py-3 transition-all duration-500 sm:px-3 sm:py-3.5 ${
-                    open
-                      ? "translate-x-0 opacity-100"
-                      : "translate-x-8 opacity-0"
-                  } ${
-                    isActive
-                      ? "border-[#E76A77]/50 bg-gradient-to-r from-[#D71932]/25 to-[#D71932]/10 text-white shadow-[0_6px_20px_rgba(215,25,50,0.12)]"
-                      : "border-white/[0.07] bg-white/[0.035] text-white/70 hover:border-white/20 hover:bg-white/[0.09] hover:text-white"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span
-                        className={`shrink-0 font-mono text-[9px] transition-colors duration-300 sm:text-[10px] ${
-                          isActive
-                            ? "text-[#FF8994]"
-                            : "text-white/30 group-hover:text-[#FF8994]"
-                        }`}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+        {/* RECEIPT CONTENT */}
+        <div
+          className={`bottom-receipt flex min-h-0 flex-col overflow-hidden bg-gradient-to-br from-[#103436] via-[#0A292B] to-[#082426] ${
+            open ? "receipt-open" : ""
+          }`}
+        >
+          <div className="bottom-receipt-scroll min-h-0 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
 
-                      <span className="truncate text-[clamp(12px,2.8vw,17px)] font-semibold tracking-tight">
-                        {item.label}
-                      </span>
-                    </span>
-
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${
-                        isActive
-                          ? "bg-[#D71932] text-white"
-                          : "bg-white/[0.06] text-white/40 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-white/10 group-hover:text-[#FF8994]"
-                      }`}
-                    >
-                      <ArrowUpRight size={15} />
-                    </span>
-
-                    {isActive && (
-                      <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#FF7885]" />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* SOCIAL MEDIA */}
-          <div
-            className={`mt-6 rounded-2xl border border-white/10 bg-white/[0.055] p-3 shadow-[0_12px_35px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all duration-700 ${
-              open
-                ? "translate-y-0 opacity-100"
-                : "translate-y-5 opacity-0"
-            }`}
-            style={{ transitionDelay: open ? "550ms" : "0ms" }}
-          >
-            <div className="mb-3">
-              <p className="text-xs font-bold text-white">
-                Let's Connect
-              </p>
-              <p className="mt-1 text-[9px] leading-relaxed text-white/45 sm:text-[10px]">
-                Find me across social platforms.
+            {/* BRAND TAGLINE */}
+            <div
+              className="bottom-receipt-item mb-3 flex flex-col items-center"
+              style={{ animationDelay: "100ms" }}
+            >
+              <p className="text-center text-[8px] font-semibold uppercase tracking-[0.2em] text-[#FF8994]">
+                Digital experiences. Built with purpose.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
+            {/* RECEIPT DIVIDER */}
+            <div
+              className="bottom-receipt-item mb-3 flex items-center gap-3"
+              style={{ animationDelay: "180ms" }}
+            >
+              <span className="h-px flex-1 border-t border-dashed border-white/20" />
 
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={social.label}
-                    aria-label={social.label}
-                    tabIndex={open ? 0 : -1}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-lg sm:h-10 sm:w-10"
-                    style={{
-                      color: social.color,
-                      backgroundColor: social.background,
-                    }}
-                  >
-                    {Icon && <Icon size={17} />}
-                  </a>
-                );
-              })}
+              <span className="font-mono text-[9px] tracking-widest text-white/40">
+                MENU / 06
+              </span>
+
+              <span className="h-px flex-1 border-t border-dashed border-white/20" />
+            </div>
+
+            {/* NAVIGATION */}
+            <nav
+              aria-label="Mobile navigation"
+              className="grid grid-cols-2 gap-2"
+            >
+              {links.map((item, index) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === "/"}
+                  onClick={handleClose}
+                  tabIndex={open ? 0 : -1}
+                  className={({ isActive }) =>
+                    `bottom-receipt-item group relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border px-3 py-3 transition-all duration-300 ${
+                      isActive
+                        ? "border-[#E76A77]/50 bg-[#D71932]/20 text-white"
+                        : "border-white/[0.08] bg-white/[0.035] text-white/70 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    }`
+                  }
+                  style={{
+                    animationDelay: `${250 + index * 75}ms`,
+                  }}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span
+                          className={`shrink-0 font-mono text-[9px] ${
+                            isActive
+                              ? "text-[#FF8994]"
+                              : "text-white/30 group-hover:text-[#FF8994]"
+                          }`}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span className="truncate text-xs font-semibold tracking-wide">
+                          {item.label}
+                        </span>
+                      </span>
+
+                      <ArrowUpRight
+                        size={15}
+                        className={`shrink-0 transition-all duration-300 ${
+                          isActive
+                            ? "text-[#FF8994]"
+                            : "text-white/35 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF8994]"
+                        }`}
+                      />
+
+                      {isActive && (
+                        <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#FF7885]" />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* SOCIAL LINKS */}
+            <div
+              className="bottom-receipt-item mt-3 rounded-xl border border-white/10 bg-white/[0.045] p-3"
+              style={{ animationDelay: "750ms" }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#FF8994]">
+                    Let's Connect
+                  </p>
+
+                  <p className="mt-1 text-[9px] text-white/45">
+                    Find me across social platforms.
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  {socialLinks.map((social) => {
+                    const Icon = social.icon;
+
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={social.label}
+                        aria-label={social.label}
+                        tabIndex={open ? 0 : -1}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-white/30"
+                        style={{
+                          color: social.color,
+                          backgroundColor: social.background,
+                        }}
+                      >
+                        {Icon && <Icon size={15} />}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
 
               {socialLinks.length === 0 && (
-                <p className="text-[10px] text-white/45">
+                <p className="mt-2 text-[9px] text-white/45">
                   Social links are currently unavailable.
                 </p>
               )}
             </div>
+
+            {/* FOOTER */}
+            <div
+              className="bottom-receipt-item mt-4 text-center"
+              style={{ animationDelay: "900ms" }}
+            >
+              <div className="mb-3 border-t border-dashed border-white/20" />
+
+              <p className="font-mono text-[8px] tracking-[0.16em] text-white/40">
+                THANK YOU FOR VISITING
+              </p>
+
+              <p className="mt-1.5 text-[9px] font-semibold text-[#FF8994]">
+                Freelancer Sachin · New Delhi, India
+              </p>
+
+              <p className="mt-2 text-[8px] tracking-widest text-white/25">
+                © {new Date().getFullYear()} TECHSACH
+              </p>
+            </div>
           </div>
 
-          {/* FOOTER */}
-          <div className="mt-7">
-            <div className="mb-4 h-px bg-gradient-to-r from-white/20 to-transparent" />
-
-            <p className="text-[8px] font-semibold leading-relaxed tracking-[0.13em] text-white/45 sm:text-[9px]">
-              DIGITAL EXPERIENCES.
-              <br />
-              BUILT WITH PURPOSE.
-            </p>
-
-            <p className="mt-2 text-[9px] text-[#FF8994] sm:text-[10px]">
-              Freelancer Sachin · New Delhi, India
-            </p>
-          </div>
+          {/* RECEIPT TEAR EDGE */}
+          <div className="bottom-receipt-tear relative h-[12px] shrink-0" />
         </div>
       </aside>
     </>
