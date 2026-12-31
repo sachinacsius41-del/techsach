@@ -317,7 +317,7 @@ export default function MobileMenu({
               </p>
 
               <p className="mt-1.5 text-[9px] font-semibold text-[#FF8994]">
-                Freelancer Sachin · New Delhi, India
+                Techsach· New Delhi, India
               </p>
 
               <p className="mt-2 text-[8px] tracking-widest text-white/25">
