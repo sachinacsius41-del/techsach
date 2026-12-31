@@ -1,17 +1,10 @@
 
 import jwt from "jsonwebtoken";
-import { isIP } from "node:net";
 
 import AnalyticsEvent from "../models/AnalyticsEvent.js";
 import AnalyticsSession from "../models/AnalyticsSession.js";
 
 const SESSION_ACTIVE_WINDOW = 5 * 60 * 1000;
-const GEO_TIMEOUT = 10000;
-const GEO_CACHE_TTL = 24 * 60 * 60 * 1000;
-
-// Temporary in-memory cache.
-// Raw IP addresses are never saved in MongoDB.
-const geoCache = new Map();
 
 function clean(value, max = 200) {
   return String(value ?? "").trim().slice(0, max);
@@ -154,166 +147,6 @@ function getSource(referrerHost) {
   return "referral";
 }
 
-// GET CLIENT IP
-function getClientIp(req) {
-  // Use Express's configured trust-proxy behavior.
-  // Never manually trust arbitrary forwarded IP headers.
-  let ip = clean(req.ip, 100);
-
-  if (ip.startsWith("::ffff:")) {
-    ip = ip.slice(7);
-  }
-
-  return isIP(ip) ? ip : "";
-}
-
-// CHECK WHETHER IP IS PUBLIC
-function isPublicIp(ip) {
-  if (!ip || !isIP(ip)) return false;
-
-  if (ip.includes(":")) {
-    const value = ip.toLowerCase();
-
-    // Exclude loopback, unspecified, link-local and private IPv6.
-    if (
-      value === "::1" ||
-      value === "::" ||
-      value.startsWith("fe8") ||
-      value.startsWith("fe9") ||
-      value.startsWith("fea") ||
-      value.startsWith("feb") ||
-      value.startsWith("fc") ||
-      value.startsWith("fd")
-    ) {
-      return false;
-    }
-
-    return true;
-  }
-
-  const parts = ip.split(".").map(Number);
-  const [a, b] = parts;
-
-  if (
-    a === 10 ||
-    a === 127 ||
-    a === 0 ||
-    (a === 169 && b === 254) ||
-    (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 168) ||
-    (a === 100 && b >= 64 && b <= 127)
-  ) {
-    return false;
-  }
-
-  return true;
-}
-
-// NORMALIZE GEOLOCATION RESPONSE
-function normalizeLocation(data) {
-  if (!data || data.success !== true) {
-    return {
-      country: "Unknown",
-      countryCode: "",
-      region: "Unknown",
-      city: "Unknown",
-    };
-  }
-
-  return {
-    country: clean(data.country, 100) || "Unknown",
-    countryCode: clean(data.country_code, 5).toUpperCase(),
-    region: clean(data.region, 100) || "Unknown",
-    city: clean(data.city, 100) || "Unknown",
-  };
-}
-
-// VISITOR GEOLOCATION
-async function getVisitorLocation(ip) {
-  const unknown = {
-    country: "Unknown",
-    countryCode: "",
-    region: "Unknown",
-    city: "Unknown",
-  };
-
-  if (!isPublicIp(ip)) {
-    console.log("GEO: No valid public visitor IP.");
-    return unknown;
-  }
-
-  // Return successful cached location.
-  const cached = geoCache.get(ip);
-
-  if (
-    cached &&
-    Date.now() - cached.timestamp < GEO_CACHE_TTL
-  ) {
-    return cached.location;
-  }
-
-  try {
-    const response = await fetch(
-      `https://ipwho.is/${encodeURIComponent(ip)}`,
-      {
-        signal: AbortSignal.timeout(GEO_TIMEOUT),
-        headers: {
-          Accept: "application/json",
-        },
-      }
-    );
-
-    if (!response.ok) {
-      console.error(
-        "GEO HTTP ERROR:",
-        response.status
-      );
-
-      return unknown;
-    }
-
-    const data = await response.json();
-
-    // Diagnostic logs without exposing visitor IP.
-    console.log("IPWHOIS DEBUG:", {
-      success: data.success,
-      country: data.country,
-      region: data.region,
-      city: data.city,
-      message: data.message,
-    });
-
-    if (data.success !== true) {
-      console.error(
-        "GEO API ERROR:",
-        clean(data.message || "Unknown API error", 200)
-      );
-
-      return unknown;
-    }
-
-    const location = normalizeLocation(data);
-
-    // Cache only successful results.
-    // Failed lookups can be retried on the next page view.
-    if (location.country !== "Unknown") {
-      geoCache.set(ip, {
-        timestamp: Date.now(),
-        location,
-      });
-    }
-
-    return location;
-  } catch (error) {
-    console.error(
-      "GEO LOOKUP FAILED:",
-      clean(error.message, 200)
-    );
-
-    return unknown;
-  }
-}
-
 // TRACKING REQUEST DATA
 function getTrackingData(req) {
   const body = req.body || {};
@@ -451,60 +284,6 @@ export const trackPageView = asyncHandler(
       });
     }
 
-    // IMPORTANT: Declare IP before using it.
-    const ip = getClientIp(req);
-
-    // Privacy-conscious diagnostics.
-    console.log("ANALYTICS GEO DEBUG:", {
-      hasIp: Boolean(ip),
-      isPublicIp: isPublicIp(ip),
-      ipVersion: ip ? isIP(ip) : 0,
-      expressIpAvailable: Boolean(req.ip),
-      forwardedForPresent: Boolean(
-        req.headers["x-forwarded-for"]
-      ),
-    });
-
-    const existingSession =
-      await AnalyticsSession.findOne({
-        sessionId: tracking.sessionId,
-        visitorId: tracking.visitorId,
-      }).lean();
-
-    let location = {
-      country: existingSession?.country || "Unknown",
-      countryCode: existingSession?.countryCode || "",
-      region: existingSession?.region || "Unknown",
-      city: existingSession?.city || "Unknown",
-    };
-
-    // Retry location lookup for sessions with Unknown location.
-    if (location.country === "Unknown") {
-      const detectedLocation =
-        await getVisitorLocation(ip);
-
-      if (detectedLocation.country !== "Unknown") {
-        location = detectedLocation;
-
-        // Update previously created session.
-        if (existingSession) {
-          await AnalyticsSession.updateOne(
-            {
-              _id: existingSession._id,
-            },
-            {
-              $set: {
-                country: location.country,
-                countryCode: location.countryCode,
-                region: location.region,
-                city: location.city,
-              },
-            }
-          );
-        }
-      }
-    }
-
     let session;
 
     try {
@@ -529,10 +308,6 @@ export const trackPageView = asyncHandler(
             deviceType: tracking.deviceType,
             browser: tracking.browser,
             os: tracking.os,
-            country: location.country,
-            countryCode: location.countryCode,
-            region: location.region,
-            city: location.city,
             startedAt: new Date(),
             endedAt: null,
           },
@@ -559,7 +334,6 @@ export const trackPageView = asyncHandler(
       throw error;
     }
 
-    // Save individual page-view event.
     await AnalyticsEvent.create({
       visitorId: tracking.visitorId,
       sessionId: tracking.sessionId,
@@ -571,10 +345,6 @@ export const trackPageView = asyncHandler(
       deviceType: session.deviceType,
       browser: session.browser,
       os: session.os,
-      country: session.country,
-      countryCode: session.countryCode,
-      region: session.region,
-      city: session.city,
       timestamp: new Date(),
     });
 
@@ -735,7 +505,7 @@ export const getAnalyticsLive = asyncHandler(
       },
     })
       .select(
-        "visitorId sessionId entryPage currentPage source deviceType browser os country countryCode region city pageViews startedAt lastSeenAt"
+        "visitorId sessionId entryPage currentPage source deviceType browser os pageViews startedAt lastSeenAt"
       )
       .sort({
         lastSeenAt: -1,
@@ -934,69 +704,6 @@ export const getAnalyticsDevices = asyncHandler(
 );
 
 // ============================================
-// ADMIN: VISITOR LOCATIONS
-// ============================================
-
-export const getAnalyticsLocations = asyncHandler(
-  async (req, res) => {
-    const range = getDateRange(req);
-
-    const locations = await AnalyticsEvent.aggregate([
-      {
-        $match: {
-          ...getRangeMatch(range),
-          country: {
-            $nin: ["Unknown", ""],
-          },
-        },
-      },
-      {
-        $group: {
-          _id: {
-            country: "$country",
-            countryCode: "$countryCode",
-            region: "$region",
-            city: "$city",
-          },
-          visitors: {
-            $addToSet: "$visitorId",
-          },
-          pageViews: {
-            $sum: 1,
-          },
-        },
-      },
-      {
-        $project: {
-          _id: 0,
-          country: "$_id.country",
-          countryCode: "$_id.countryCode",
-          region: "$_id.region",
-          city: "$_id.city",
-          visitors: {
-            $size: "$visitors",
-          },
-          pageViews: 1,
-        },
-      },
-      {
-        $sort: {
-          visitors: -1,
-        },
-      },
-      {
-        $limit: 100,
-      },
-    ]);
-
-    return res.json({
-      success: true,
-      locations,
-    });
-  }
-);
-
-// ============================================
 // ADMIN: HISTORICAL ANALYTICS
 // ============================================
 
@@ -1060,7 +767,7 @@ export const exportAnalytics = asyncHandler(
       getRangeMatch(range)
     )
       .select(
-        "visitorId sessionId path pageTitle source referrerHost deviceType browser os country countryCode region city timestamp"
+        "visitorId sessionId path pageTitle source referrerHost deviceType browser os timestamp"
       )
       .sort({
         timestamp: -1,
@@ -1078,10 +785,6 @@ export const exportAnalytics = asyncHandler(
       "Device",
       "Browser",
       "OS",
-      "Country",
-      "Country Code",
-      "Region",
-      "City",
       "Timestamp",
     ];
 
@@ -1107,10 +810,6 @@ export const exportAnalytics = asyncHandler(
         event.deviceType,
         event.browser,
         event.os,
-        event.country,
-        event.countryCode,
-        event.region,
-        event.city,
         event.timestamp?.toISOString(),
       ]
         .map(csvValue)

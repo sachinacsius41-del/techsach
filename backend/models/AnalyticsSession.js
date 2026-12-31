@@ -73,36 +73,6 @@ const analyticsSessionSchema = new mongoose.Schema(
       maxlength: 100,
     },
 
-    // Approximate visitor location
-    country: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
-    countryCode: {
-      type: String,
-      default: "",
-      uppercase: true,
-      trim: true,
-      maxlength: 5,
-    },
-
-    region: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
-    city: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
     pageViews: {
       type: Number,
       default: 1,
@@ -135,9 +105,9 @@ const analyticsSessionSchema = new mongoose.Schema(
 analyticsSessionSchema.index({ lastSeenAt: -1 });
 analyticsSessionSchema.index({ startedAt: -1 });
 analyticsSessionSchema.index({ visitorId: 1, startedAt: -1 });
-analyticsSessionSchema.index({ country: 1, startedAt: -1 });
-analyticsSessionSchema.index({ countryCode: 1, startedAt: -1 });
-analyticsSessionSchema.index({ city: 1, startedAt: -1 });
 analyticsSessionSchema.index({ source: 1, startedAt: -1 });
 
-export default mongoose.model("AnalyticsSession", analyticsSessionSchema);
+export default mongoose.model(
+  "AnalyticsSession",
+  analyticsSessionSchema
+);

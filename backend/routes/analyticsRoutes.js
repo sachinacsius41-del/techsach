@@ -1,3 +1,4 @@
+
 import express from "express";
 
 import {
@@ -8,7 +9,6 @@ import {
   getAnalyticsPages,
   getAnalyticsSources,
   getAnalyticsDevices,
-  getAnalyticsLocations,
   getAnalyticsHistory,
   exportAnalytics,
 } from "../controllers/analyticsController.js";
@@ -34,7 +34,6 @@ router.get("/admin/live", getAnalyticsLive);
 router.get("/admin/pages", getAnalyticsPages);
 router.get("/admin/sources", getAnalyticsSources);
 router.get("/admin/devices", getAnalyticsDevices);
-router.get("/admin/locations", getAnalyticsLocations);
 router.get("/admin/history", getAnalyticsHistory);
 router.get("/admin/export", exportAnalytics);
 

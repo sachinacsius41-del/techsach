@@ -72,36 +72,6 @@ const analyticsEventSchema = new mongoose.Schema(
       maxlength: 100,
     },
 
-    // Approximate visitor location
-    country: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
-    countryCode: {
-      type: String,
-      default: "",
-      uppercase: true,
-      trim: true,
-      maxlength: 5,
-    },
-
-    region: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
-    city: {
-      type: String,
-      default: "Unknown",
-      trim: true,
-      maxlength: 100,
-    },
-
     timestamp: {
       type: Date,
       default: Date.now,
@@ -118,8 +88,8 @@ analyticsEventSchema.index({ timestamp: -1 });
 analyticsEventSchema.index({ path: 1, timestamp: -1 });
 analyticsEventSchema.index({ source: 1, timestamp: -1 });
 analyticsEventSchema.index({ sessionId: 1, timestamp: 1 });
-analyticsEventSchema.index({ country: 1, timestamp: -1 });
-analyticsEventSchema.index({ countryCode: 1, timestamp: -1 });
-analyticsEventSchema.index({ city: 1, timestamp: -1 });
 
-export default mongoose.model("AnalyticsEvent", analyticsEventSchema);
+export default mongoose.model(
+  "AnalyticsEvent",
+  analyticsEventSchema
+);

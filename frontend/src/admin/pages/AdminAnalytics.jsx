@@ -13,7 +13,6 @@ import {
   TrendingUp,
   FileText,
   CalendarDays,
-  MapPin,
 } from "lucide-react";
 
 import api from "../../services/api";
@@ -38,16 +37,6 @@ const dateInput = (date) => {
   const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
-};
-
-const getLocationLabel = (item) => {
-  const parts = [
-    item.city && item.city !== "Unknown" ? item.city : "",
-    item.region && item.region !== "Unknown" ? item.region : "",
-    item.country && item.country !== "Unknown" ? item.country : "",
-  ].filter(Boolean);
-
-  return parts.length ? parts.join(", ") : "Location unavailable";
 };
 
 function StatCard({ title, value, description, icon: Icon }) {
@@ -150,35 +139,6 @@ function DataBars({ items, labelKey, valueKey }) {
   );
 }
 
-function LocationDetails({ item }) {
-  const locationAvailable =
-    (item.city && item.city !== "Unknown") ||
-    (item.region && item.region !== "Unknown") ||
-    (item.country && item.country !== "Unknown");
-
-  return (
-    <div className="flex min-w-0 items-start gap-2.5">
-      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF2EF] text-[#07564E]">
-        <MapPin size={15} />
-      </div>
-
-      <div className="min-w-0">
-        <p className="truncate text-xs font-bold text-[#003B36]">
-          {locationAvailable
-            ? getLocationLabel(item)
-            : "Location unavailable"}
-        </p>
-
-        <p className="mt-1 text-[10px] text-[#89948E]">
-          {item.countryCode
-            ? `Country code: ${item.countryCode}`
-            : "Approximate visitor location"}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function AdminAnalytics() {
   const today = new Date();
   const defaultStart = new Date();
@@ -193,7 +153,6 @@ export default function AdminAnalytics() {
   const [pages, setPages] = useState([]);
   const [sources, setSources] = useState([]);
   const [devices, setDevices] = useState({});
-  const [locations, setLocations] = useState([]);
   const [history, setHistory] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -218,7 +177,6 @@ export default function AdminAnalytics() {
         api.get("/analytics/admin/pages", { params }),
         api.get("/analytics/admin/sources", { params }),
         api.get("/analytics/admin/devices", { params }),
-        api.get("/analytics/admin/locations", { params }),
         api.get("/analytics/admin/history", {
           params: { ...params, interval },
         }),
@@ -229,8 +187,7 @@ export default function AdminAnalytics() {
       setPages(results[2].data.pages || []);
       setSources(results[3].data.sources || []);
       setDevices(results[4].data || {});
-      setLocations(results[5].data.locations || []);
-      setHistory(results[6].data.history || []);
+      setHistory(results[5].data.history || []);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -555,14 +512,18 @@ export default function AdminAnalytics() {
         </SectionCard>
       </div>
 
-      {/* Devices and Locations */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <SectionCard
-          title="Devices"
-          subtitle="Visitor device distribution"
-          icon={Laptop}
-        >
-          <div className="space-y-6">
+      {/* Devices */}
+      <SectionCard
+        title="Devices and browsers"
+        subtitle="Visitor device, browser and operating system distribution"
+        icon={Laptop}
+      >
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div>
+            <p className="mb-4 text-[11px] font-bold text-[#68766F]">
+              Devices
+            </p>
+
             <DataBars
               items={(devices.devices || []).map((item) => ({
                 ...item,
@@ -571,83 +532,39 @@ export default function AdminAnalytics() {
               labelKey="name"
               valueKey="count"
             />
-
-            <div className="border-t border-[#EDF1EE] pt-5">
-              <p className="mb-3 text-[11px] font-bold text-[#68766F]">
-                Browsers
-              </p>
-
-              <DataBars
-                items={(devices.browsers || []).map((item) => ({
-                  ...item,
-                  name: item._id,
-                }))}
-                labelKey="name"
-                valueKey="count"
-              />
-            </div>
-
-            <div className="border-t border-[#EDF1EE] pt-5">
-              <p className="mb-3 text-[11px] font-bold text-[#68766F]">
-                Operating systems
-              </p>
-
-              <DataBars
-                items={(devices.operatingSystems || []).map((item) => ({
-                  ...item,
-                  name: item._id,
-                }))}
-                labelKey="name"
-                valueKey="count"
-              />
-            </div>
           </div>
-        </SectionCard>
 
-        {/* Visitor Locations */}
-        <SectionCard
-          title="Visitor locations"
-          subtitle="Approximate city, region and country distribution"
-          icon={Globe}
-        >
-          {locations.length === 0 ? (
-            <EmptyState
-              message={
-                loading
-                  ? "Loading visitor locations..."
-                  : "Location information is not available yet."
-              }
+          <div className="border-t border-[#EDF1EE] pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <p className="mb-4 text-[11px] font-bold text-[#68766F]">
+              Browsers
+            </p>
+
+            <DataBars
+              items={(devices.browsers || []).map((item) => ({
+                ...item,
+                name: item._id,
+              }))}
+              labelKey="name"
+              valueKey="count"
             />
-          ) : (
-            <div className="space-y-3">
-              {locations.map((item, index) => (
-                <div
-                  key={`${item.countryCode}-${item.country}-${item.region}-${item.city}-${index}`}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-[#EDF1EE] p-3 transition hover:border-[#C9DAD1] hover:bg-[#FAFBFA]"
-                >
-                  <div className="min-w-0 flex-1">
-                    <LocationDetails item={item} />
-                  </div>
+          </div>
 
-                  <div className="shrink-0 text-right">
-                    <p className="text-sm font-bold text-[#07564E]">
-                      {formatNumber(item.visitors)}
-                    </p>
+          <div className="border-t border-[#EDF1EE] pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <p className="mb-4 text-[11px] font-bold text-[#68766F]">
+              Operating systems
+            </p>
 
-                    <p className="mt-1 text-[10px] text-[#89948E]">
-                      Visitors
-                    </p>
-
-                    <p className="mt-1 text-[10px] text-[#89948E]">
-                      {formatNumber(item.pageViews)} views
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </SectionCard>
-      </div>
+            <DataBars
+              items={(devices.operatingSystems || []).map((item) => ({
+                ...item,
+                name: item._id,
+              }))}
+              labelKey="name"
+              valueKey="count"
+            />
+          </div>
+        </div>
+      </SectionCard>
 
       {/* Live Visitors */}
       <SectionCard
@@ -665,12 +582,12 @@ export default function AdminAnalytics() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left">
+            <table className="w-full min-w-[700px] text-left">
               <thead>
                 <tr className="border-b border-[#E7EBE8] text-[10px] uppercase tracking-wider text-[#89948E]">
                   <th className="pb-3 pr-4 font-bold">Current page</th>
-                  <th className="pb-3 pr-4 font-bold">Location</th>
                   <th className="pb-3 pr-4 font-bold">Device</th>
+                  <th className="pb-3 pr-4 font-bold">Browser</th>
                   <th className="pb-3 pr-4 font-bold">Source</th>
                   <th className="pb-3 pr-4 font-bold">Page views</th>
                   <th className="pb-3 font-bold">Last activity</th>
@@ -687,12 +604,12 @@ export default function AdminAnalytics() {
                       {session.currentPage || "—"}
                     </td>
 
-                    <td className="max-w-[250px] py-4 pr-4">
-                      <LocationDetails item={session} />
-                    </td>
-
                     <td className="py-4 pr-4 text-xs capitalize text-[#68766F]">
                       {session.deviceType || "Unknown"}
+                    </td>
+
+                    <td className="py-4 pr-4 text-xs text-[#68766F]">
+                      {session.browser || "Unknown"}
                     </td>
 
                     <td className="py-4 pr-4 text-xs capitalize text-[#68766F]">
