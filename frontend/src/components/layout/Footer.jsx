@@ -18,6 +18,7 @@ import {
   Globe,
 } from "lucide-react";
 import Container from "../common/Container";
+import logo from "../../assets/dark-logo.png";
 
 const quickLinks = [
   { label: "Home", to: "/", icon: House },
@@ -166,38 +167,39 @@ export default function Footer() {
         {/* Main footer */}
         <div className="grid gap-8 border-b border-[#DDE4E0] pb-8 lg:grid-cols-[1.35fr_0.7fr_1fr] lg:gap-12">
           {/* Brand */}
-          <div>
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#003B36] font-mono text-lg font-bold text-white">
-                F
-              </span>
+<div>
+<Link
+  to="/"
+  aria-label="Techsach home"
+  className="relative flex h-[110px] w-[300px] max-w-full shrink-0 items-center overflow-hidden"
+>
+  <img
+    src={logo}
+    alt="Techsach"
+    className="absolute left-[-12%] top-1/2 h-[190px] w-[380px] max-w-none -translate-y-1/2 object-contain object-center"
+  />
+</Link>
 
-              <span className="text-lg font-bold tracking-tight">
-                Freelancer{" "}
-                <span className="text-[#D7263D]">Sachin</span>
-              </span>
-            </Link>
+  <h2 className="mt-5 max-w-sm text-[23px] font-semibold leading-tight tracking-tight sm:text-[26px]">
+    Turning ideas into meaningful digital experiences.
+  </h2>
 
-            <h2 className="mt-5 max-w-sm text-[23px] font-semibold leading-tight tracking-tight sm:text-[26px]">
-              Turning ideas into meaningful digital experiences.
-            </h2>
+  <p className="mt-3 max-w-sm text-xs leading-6 text-[#696F70]">
+    Building modern, responsive and high-performing websites
+    that help businesses grow and stand out online.
+  </p>
 
-            <p className="mt-3 max-w-sm text-xs leading-6 text-[#696F70]">
-              Building modern, responsive and high-performing websites
-              that help businesses grow and stand out online.
-            </p>
-
-            <Link
-              to="/contact"
-              className="group mt-5 inline-flex items-center gap-2 rounded-lg border border-[#D5E5DE] bg-[#EDF4F1] px-4 py-2.5 text-xs font-bold text-[#171A1A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#003B36] hover:bg-[#003B36] hover:text-white hover:shadow-[0_6px_18px_rgba(0,59,54,0.16)]"
-            >
-              Start a project
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
-          </div>
+  <Link
+    to="/contact"
+    className="group mt-5 inline-flex items-center gap-2 rounded-lg border border-[#D5E5DE] bg-[#EDF4F1] px-4 py-2.5 text-xs font-bold text-[#171A1A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#003B36] hover:bg-[#003B36] hover:text-white hover:shadow-[0_6px_18px_rgba(0,59,54,0.16)]"
+  >
+    Start a project
+    <ArrowUpRight
+      size={15}
+      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+    />
+  </Link>
+</div>
 
           {/* Explore menu */}
           <div>

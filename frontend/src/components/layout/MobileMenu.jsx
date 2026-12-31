@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, X } from "lucide-react";
+import logo from "../../assets/light-logo.png";
 
 const links = [
   { label: "Home", to: "/" },
@@ -62,34 +63,32 @@ export default function MobileMenu({
         <div className="pointer-events-none absolute -right-12 top-32 h-32 w-32 rounded-full border border-white/[0.05]" />
         <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#D71932]/[0.07] blur-3xl" />
 
-        {/* HEADER */}
-        <div className="relative z-10 flex h-[76px] shrink-0 items-center justify-between border-b border-white/10 px-3 sm:px-5">
-          <Link
-            to="/"
-            onClick={handleClose}
-            tabIndex={open ? 0 : -1}
-            className="flex min-w-0 items-center gap-2"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 font-mono text-base font-bold text-white shadow-inner">
-              F
-            </span>
+      {/* HEADER */}
+<div className="relative z-10 flex h-[76px] shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 sm:px-5">
+  <Link
+  to="/"
+  onClick={handleClose}
+  tabIndex={open ? 0 : -1}
+  aria-label="Techsach home"
+  className="flex h-[130px] min-w-0 flex-1 items-center overflow-hidden"
+>
+  <img
+    src={logo}
+    alt="Techsach"
+    className="h-[120px] w-auto max-w-full object-contain object-left transition-transform duration-300 hover:scale-[1.03]"
+  />
+</Link>
 
-            <span className="truncate text-xs font-semibold tracking-tight text-white sm:text-sm">
-              Freelancer{" "}
-              <span className="text-[#FF7885]">Sachin</span>
-            </span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Close navigation"
-            tabIndex={open ? 0 : -1}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-white transition-all duration-300 hover:rotate-90 hover:border-[#FF7885]/60 hover:bg-[#D71932] hover:text-white"
-          >
-            <X size={18} />
-          </button>
-        </div>
+  <button
+    type="button"
+    onClick={handleClose}
+    aria-label="Close navigation"
+    tabIndex={open ? 0 : -1}
+    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-white transition-all duration-300 hover:rotate-90 hover:border-[#FF7885]/60 hover:bg-[#D71932]"
+  >
+    <X size={18} />
+  </button>
+</div>
 
         {/* SCROLLABLE CONTENT */}
         <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-7 pt-6 sm:px-5">

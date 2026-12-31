@@ -13,6 +13,7 @@
     ChevronDown,
   } from "lucide-react";
   import MobileMenu from "./MobileMenu";
+  import logo from "../../assets/dark-logo.png";
 
   const navigation = [
     { label: "Home", to: "/" },
@@ -235,20 +236,19 @@
               scrolled ? "h-[66px]" : "h-[76px]"
             }`}
           >
-            {/* LOGO - ALL SCREEN SIZES */}
-            <Link
-              to="/"
-              className="group flex shrink-0 items-center gap-3"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#062B2D] font-mono text-lg font-semibold text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:bg-[#D71932]">
-                F
-              </span>
-
-              <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-[#062B2D] sm:text-lg">
-                Freelancer{" "}
-                <span className="text-[#D71932]">Sachin</span>
-              </span>
-            </Link>
+         
+{/* TECHSACH LOGO */}
+<Link
+  to="/"
+  aria-label="Techsach home"
+  className="flex min-w-0 shrink-0 items-center"
+>
+  <img
+    src={logo}
+    alt="TECHSACH"
+className="h-[300px] w-[300px] shrink-0 object-contain transition-transform duration-300 hover:scale-[1.03]"
+  />
+</Link>
 
             {/* 1. LARGE DESKTOP NAVBAR - 1280px AND ABOVE */}
             <nav
