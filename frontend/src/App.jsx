@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 
 import MainLayout from "./components/layout/MainLayout";
+import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -45,6 +46,9 @@ export default function App() {
 
   return (
     <>
+      {/* CUSTOM MONGODB ANALYTICS */}
+      <AnalyticsTracker />
+
       <Routes>
         {/* ADMIN */}
         <Route path="/admin/*" element={<Admin />} />
@@ -63,7 +67,7 @@ export default function App() {
         </Route>
       </Routes>
 
-      {/* VERCEL WEB ANALYTICS */}
+      {/* EXISTING VERCEL ANALYTICS */}
       <Analytics />
     </>
   );

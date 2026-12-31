@@ -1,3 +1,4 @@
+
 import rateLimit from "express-rate-limit";
 
 export const contactLimiter = rateLimit({
@@ -39,5 +40,29 @@ export const adminWriteLimiter = rateLimit({
   message: {
     success: false,
     message: "Too many requests. Please try again later.",
+  },
+});
+
+// PUBLIC WEBSITE ANALYTICS TRACKING
+export const analyticsTrackLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many analytics requests. Please try again later.",
+  },
+});
+
+// ADMIN ANALYTICS REQUESTS
+export const analyticsAdminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many analytics requests. Please try again later.",
   },
 });

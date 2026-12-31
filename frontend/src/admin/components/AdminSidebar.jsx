@@ -11,6 +11,7 @@ import {
   X,
   ChevronRight,
   Sparkles,
+  ChartNoAxesCombined,
 } from "lucide-react";
 
 const navigation = [
@@ -18,6 +19,11 @@ const navigation = [
     name: "Dashboard",
     path: "/admin",
     icon: LayoutDashboard,
+  },
+  {
+    name: "Analytics",
+    path: "/admin/analytics",
+    icon: ChartNoAxesCombined,
   },
   {
     name: "Projects",
@@ -192,14 +198,12 @@ export default function AdminSidebar({ open = false, onClose }) {
 
         {/* Sidebar Content */}
         <div className="admin-sidebar-scroll min-h-0 flex-1 overflow-y-auto py-7">
-          {/* Workspace Heading */}
           <div className="px-6">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#858BA7]">
               Workspace
             </p>
           </div>
 
-          {/* Navigation Background Only */}
           <nav className="admin-sidebar-menu">
             {navigation.map((item) => {
               const Icon = item.icon;

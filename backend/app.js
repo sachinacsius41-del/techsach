@@ -10,6 +10,7 @@ import projectRoutes from "./routes/projectRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import blogRoutes from "./routes/blogRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 
 import { verifyOrigin } from "./middleware/originMiddleware.js";
 import { adminWriteLimiter } from "./middleware/rateLimitMiddleware.js";
@@ -39,7 +40,6 @@ app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      // Requests without Origin are handled by the application.
       if (!origin) return callback(null, false);
 
       const normalizedOrigin = origin.replace(/\/$/, "");
@@ -106,6 +106,9 @@ app.use("/api/categories", limitAdminWrites, categoryRoutes);
 app.use("/api/blogs", limitAdminWrites, blogRoutes);
 
 app.use("/api/uploads", uploadRoutes);
+
+// WEBSITE ANALYTICS
+app.use("/api/analytics", analyticsRoutes);
 
 app.use(notFound);
 
