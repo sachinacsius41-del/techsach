@@ -25,6 +25,8 @@ import {
   Lightbulb,
   Target,
   Sparkles,
+  ShoppingCart,
+  Zap,
 } from "lucide-react";
 
 const C = {
@@ -97,8 +99,8 @@ const skills = [
 
 const stats = [
   { value: "20+", label: "Projects Worked On", icon: BriefcaseBusiness },
-  { value: "6+", label: "Happy Clients", icon: Users },
-  { value: "1+", label: "Years Experience", icon: Award },
+  { value: "10+", label: "Happy Clients", icon: Users },
+  { value: "2+", label: "Years Experience", icon: Award },
   { value: "5+", label: "Web Solutions Delivered", icon: Laptop },
 ];
 
@@ -307,46 +309,40 @@ function About() {
             </p>
 
             <h2 className="text-[27px] font-semibold leading-tight tracking-tight text-[#171A1A] md:text-[39px]">
-              Web Developer Building Modern Websites & Digital Experiences
+              MERN Stack & WordPress Developer Building Modern Websites
             </h2>
 
             <p className="mt-6 text-sm leading-8 text-[#696F70] md:text-base">
-              Hello! I'm Sachin Sharma, a passionate web developer focused on
-              building websites that combine attractive design with reliable
-              functionality. I enjoy turning ideas into digital experiences
-              that are simple to use, visually engaging, and built around real
-              business goals.
+                          Hello! I'm Sachin Sharma, a passionate MERN Stack and WordPress Developer focused on building modern, responsive, and high-performance websites. I specialize in creating custom web applications using MongoDB, Express.js, React.js, and Node.js, along with professional WordPress and WooCommerce websites. I enjoy transforming ideas into engaging digital experiences that combine beautiful design, powerful functionality, and real business value.
+
             </p>
 
             <p className="mt-4 text-sm leading-8 text-[#696F70] md:text-base">
-              My work includes WordPress, Elementor, WooCommerce, React, and
-              modern web technologies. From a business website to an e-commerce
-              platform, I focus on delivering responsive, fast, and scalable
-              solutions.
+            My expertise includes WordPress, Elementor, WooCommerce, React, and MERN Stack development. I build responsive, fast, and scalable business websites, e-commerce stores, and custom web applications.
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {[
                 {
-                  icon: Smartphone,
-                  title: "Responsive Design",
-                  text: "Designed for every screen.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Reliable Development",
-                  text: "Built with care and precision.",
-                },
-                {
-                  icon: Palette,
-                  title: "Creative Approach",
-                  text: "Clean and engaging visuals.",
-                },
-                {
-                  icon: MessageCircle,
-                  title: "Clear Communication",
-                  text: "Your goals stay in focus.",
-                },
+  icon: Smartphone,
+  title: "Responsive Websites",
+  text: "Seamless across every device.",
+},
+{
+  icon: Code2,
+  title: "Modern Development",
+  text: "Built with MERN and WordPress.",
+},
+{
+  icon: ShoppingCart,
+  title: "E-Commerce Solutions",
+  text: "Powerful WooCommerce stores.",
+},
+{
+  icon: Zap,
+  title: "Performance Focused",
+  text: "Fast, secure, and scalable.",
+},
               ].map((item, index) => {
                 const Icon = item.icon;
 
