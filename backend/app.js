@@ -22,6 +22,8 @@ import {
 
 const app = express();
 
+// Render reverse proxy configuration.
+// Express uses the forwarded client IP supplied by the trusted proxy.
 if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
@@ -40,7 +42,9 @@ app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin) return callback(null, false);
+      if (!origin) {
+        return callback(null, false);
+      }
 
       const normalizedOrigin = origin.replace(/\/$/, "");
 
@@ -67,6 +71,7 @@ app.use(
 
 app.use(cookieParser());
 
+// Verify origin for unsafe requests.
 app.use((req, res, next) => {
   const unsafeMethods = ["POST", "PUT", "PATCH", "DELETE"];
 
@@ -77,6 +82,7 @@ app.use((req, res, next) => {
   return verifyOrigin(req, res, next);
 });
 
+// API health check.
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -85,6 +91,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Admin write rate limiter.
 const limitAdminWrites = (req, res, next) => {
   const writeMethods = ["POST", "PUT", "PATCH", "DELETE"];
 
@@ -95,6 +102,7 @@ const limitAdminWrites = (req, res, next) => {
   return adminWriteLimiter(req, res, next);
 };
 
+// API ROUTES
 app.use("/api/auth", authRoutes);
 
 app.use("/api/contact", contactRoutes);
@@ -110,6 +118,7 @@ app.use("/api/uploads", uploadRoutes);
 // WEBSITE ANALYTICS
 app.use("/api/analytics", analyticsRoutes);
 
+// ERROR HANDLING
 app.use(notFound);
 
 app.use(errorHandler);

@@ -46,11 +46,10 @@ export const adminWriteLimiter = rateLimit({
 // PUBLIC WEBSITE ANALYTICS TRACKING
 export const analyticsTrackLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 120,
+  limit: 600,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: {
-    success: false,
     message: "Too many analytics requests. Please try again later.",
   },
 });
