@@ -343,128 +343,125 @@ function Home() {
 
       {/* HERO */}
       <section className="relative bg-[#F5F7F5]">
-        <div className="pointer-events-none absolute -right-32 top-0 h-[500px] w-[500px] rounded-full bg-[#6425E8]/[0.07] blur-[100px]" />
+  <div className="pointer-events-none absolute -right-32 top-0 h-[500px] w-[500px] rounded-full bg-[#6425E8]/[0.07] blur-[100px]" />
 
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#D7263D]/[0.06] blur-[100px]" />
+  <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#D7263D]/[0.06] blur-[100px]" />
 
-        <div className="relative mx-auto grid min-h-[690px] max-w-[1320px] items-center gap-14 px-6 py-20 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-14 lg:py-24">
+  <div className="relative mx-auto grid min-h-0 max-w-[1320px] items-center gap-12 px-4 pb-16 pt-32 sm:gap-14 sm:px-8 sm:pb-20 sm:pt-36 lg:min-h-[690px] lg:grid-cols-[1.05fr_0.95fr] lg:px-14 lg:py-24">
 
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="relative z-10"
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={stagger}
+      className="relative z-10 min-w-0"
+    >
+      <motion.div
+        variants={reveal}
+        className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#003B36]/15 bg-white px-3 py-2 shadow-sm sm:mb-8 sm:px-4"
+      >
+        <span className="relative flex h-2.5 w-2.5 shrink-0">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D7263D] opacity-40" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D7263D]" />
+        </span>
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#003B36] sm:text-[11px] sm:tracking-[0.16em]">
+          Independent Web Developer
+        </span>
+      </motion.div>
+
+      <motion.h1
+        variants={reveal}
+        className="max-w-[720px] text-[clamp(38px,10vw,46px)] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-[62px] sm:leading-[1.04] lg:text-[72px]"
+      >
+        Your ideas deserve a{" "}
+        <span className="relative inline-block text-[#003B36]">
+          powerful
+          <svg
+            className="absolute -bottom-2 left-0 w-full"
+            viewBox="0 0 220 13"
+            fill="none"
+            aria-hidden="true"
           >
-            <motion.div
-              variants={reveal}
-              className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#003B36]/15 bg-white px-4 py-2 shadow-sm"
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D7263D] opacity-40" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D7263D]" />
-              </span>
+            <path
+              d="M3 9C61 2 153 1 216 7"
+              stroke="#D7263D"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>{" "}
+        digital presence.
+      </motion.h1>
 
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#003B36]">
-                Independent Web Developer
-              </span>
-            </motion.div>
+      <motion.p
+        variants={reveal}
+        className="mt-6 max-w-xl text-[15px] leading-7 text-[#626A68] sm:mt-8 sm:text-[17px] sm:leading-8"
+      >
+        I build modern websites, powerful web applications and digital
+        experiences that help businesses stand out, connect with people
+        and grow online.
+      </motion.p>
 
-            <motion.h1
-              variants={reveal}
-              className="max-w-[720px] text-[46px] font-semibold leading-[1.04] tracking-[-0.06em] sm:text-[62px] lg:text-[72px]"
-            >
-              Your ideas deserve a{" "}
-              <span className="relative inline-block text-[#003B36]">
-                powerful
-                <svg
-                  className="absolute -bottom-2 left-0 w-full"
-                  viewBox="0 0 220 13"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 9C61 2 153 1 216 7"
-                    stroke="#D7263D"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>{" "}
-              digital presence.
-            </motion.h1>
+      <motion.div
+        variants={reveal}
+        className="mt-8 flex flex-col items-stretch gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:mt-10 sm:gap-4"
+      >
+        <Link
+          to="/contact"
+          className="group inline-flex items-center justify-center gap-4 rounded-full bg-[#003B36] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,59,54,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#07564E] hover:shadow-[0_18px_38px_rgba(0,59,54,0.28)] sm:px-7 sm:py-4"
+        >
+          Start Your Project
 
-            <motion.p
-              variants={reveal}
-              className="mt-8 max-w-xl text-[16px] leading-8 text-[#626A68] sm:text-[17px]"
-            >
-              I build modern websites, powerful web applications and digital
-              experiences that help businesses stand out, connect with people
-              and grow online.
-            </motion.p>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-1">
+            <ArrowUpRight size={17} />
+          </span>
+        </Link>
 
-            <motion.div
-              variants={reveal}
-              className="mt-10 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-4 rounded-full bg-[#003B36] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,59,54,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#07564E] hover:shadow-[0_18px_38px_rgba(0,59,54,0.28)]"
-              >
-                Start Your Project
+        <Link
+          to="/portfolio"
+          className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#003B36]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#003B36] transition hover:-translate-y-1 hover:border-[#003B36] hover:shadow-lg sm:px-7 sm:py-4"
+        >
+          Explore My Work
+          <ArrowRight
+            size={16}
+            className="transition group-hover:translate-x-1"
+          />
+        </Link>
+      </motion.div>
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-1">
-                  <ArrowUpRight size={17} />
-                </span>
-              </Link>
+      {/* STATISTICS */}
+      <motion.div
+        variants={reveal}
+        className="mt-10 grid grid-cols-3 gap-2 border-t border-[#003B36]/10 pt-6 sm:mt-14 sm:gap-5 sm:pt-7"
+      >
+        <div className="min-w-0">
+          <p className="text-2xl font-semibold tracking-tight text-[#003B36] sm:text-3xl">
+            20+
+          </p>
+          <p className="mt-1 text-[10px] leading-4 text-[#777E7C] sm:text-xs">
+            Projects worked on
+          </p>
+        </div>
 
-              <Link
-                to="/portfolio"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#003B36]/20 bg-white px-7 py-4 text-sm font-semibold text-[#003B36] transition hover:-translate-y-1 hover:border-[#003B36] hover:shadow-lg"
-              >
-                Explore My Work
-                <ArrowRight
-                  size={16}
-                  className="transition group-hover:translate-x-1"
-                />
-              </Link>
-            </motion.div>
+        <div className="min-w-0 border-l border-[#003B36]/15 pl-3 sm:pl-5">
+          <p className="text-2xl font-semibold tracking-tight text-[#003B36] sm:text-3xl">
+            1+
+          </p>
+          <p className="mt-1 text-[10px] leading-4 text-[#777E7C] sm:text-xs">
+            Years of experience
+          </p>
+        </div>
 
-            <motion.div
-              variants={reveal}
-              className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5 border-t border-[#003B36]/10 pt-7"
-            >
-              <div>
-                <p className="text-2xl font-semibold tracking-tight text-[#003B36]">
-                  20+
-                </p>
-                <p className="mt-1 text-xs text-[#777E7C]">
-                  Projects worked on
-                </p>
-              </div>
-
-              <div className="h-9 w-px bg-[#003B36]/15" />
-
-              <div>
-                <p className="text-2xl font-semibold tracking-tight text-[#003B36]">
-                  1+
-                </p>
-                <p className="mt-1 text-xs text-[#777E7C]">
-                  Years of experience
-                </p>
-              </div>
-
-              <div className="h-9 w-px bg-[#003B36]/15" />
-
-              <div>
-                <p className="text-2xl font-semibold tracking-tight text-[#003B36]">
-                  100%
-                </p>
-                <p className="mt-1 text-xs text-[#777E7C]">
-                  Focus on quality
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
+        <div className="min-w-0 border-l border-[#003B36]/15 pl-3 sm:pl-5">
+          <p className="text-2xl font-semibold tracking-tight text-[#003B36] sm:text-3xl">
+            100%
+          </p>
+          <p className="mt-1 text-[10px] leading-4 text-[#777E7C] sm:text-xs">
+            Focus on quality
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
 
           {/* HERO VISUAL */}
           <motion.div
@@ -1239,25 +1236,26 @@ function Home() {
             />
 
             <Reveal className="mt-8 flex flex-1 flex-col gap-4">
-              <a
-                href="mailto:sachindeveloper63@gmail.com"
-                className="group flex items-center gap-4 rounded-2xl border border-[#E7EBE8] bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-[#003B36]/30 hover:shadow-lg"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36]">
-                  <Mail size={19} />
-                </span>
+           <a
+  href="mailto:sachindeveloper63@gmail.com"
+  className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[#E7EBE8] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:border-[#003B36]/30 hover:shadow-lg sm:gap-4 sm:p-4"
+>
+  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36]">
+    <Mail size={19} />
+  </span>
 
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-widest text-[#969D99]">
-                    Email
-                  </span>
-                  <span className="mt-1 block break-all text-sm font-semibold text-[#171A1A]">
-                    sachindeveloper63@gmail.com
-                  </span>
-                </span>
+  <span className="min-w-0 flex-1">
+    <span className="block text-[10px] font-bold uppercase tracking-widest text-[#969D99]">
+      Email
+    </span>
 
-                <ArrowUpRight className="ml-auto shrink-0 text-[#003B36] transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </a>
+    <span className="mt-1 block max-w-full break-words text-[13px] font-semibold leading-5 text-[#171A1A] sm:text-sm">
+      sachindeveloper63@gmail.com
+    </span>
+  </span>
+
+  <ArrowUpRight className="ml-auto h-5 w-5 shrink-0 text-[#003B36] transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+</a>
 
               <a
                 href="tel:+916386612776"

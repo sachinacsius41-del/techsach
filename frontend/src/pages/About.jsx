@@ -191,7 +191,7 @@ function About() {
   return (
     <div className="overflow-hidden bg-white text-[#171A1A]">
       {/* HERO */}
-      <section className="relative bg-[#F5F7F5] px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
+      <section className="relative bg-[#F5F7F5] px-4 pb-16 pt-32 sm:px-6 sm:pt-36 md:px-10 md:pb-24 lg:pt-32">
         <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-[#6425E8]/[0.08] blur-3xl" />
         <div className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-[#D7263D]/[0.07] blur-3xl" />
 
@@ -753,23 +753,25 @@ function About() {
               </a>
 
               <a
-                href="mailto:sachindeveloper63@gmail.com"
-                className="group flex items-center gap-4 rounded-2xl border border-[#E7EBE8] bg-white p-4 transition-all hover:border-[#003B36]/30 hover:shadow-lg"
-              >
-                <div className="rounded-xl bg-[#6425E8]/10 p-3 text-[#6425E8]">
-                  <Send size={20} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-[#696F70]">Email Me</p>
-                  <p className="mt-1 break-all text-sm font-semibold text-[#171A1A]">
-                    sachindeveloper63@gmail.com
-                  </p>
-                </div>
-                <ArrowUpRight
-                  size={18}
-                  className="ml-auto shrink-0 text-[#003B36] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
-              </a>
+  href="mailto:sachindeveloper63@gmail.com"
+  className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[#E7EBE8] bg-white p-3 transition-all hover:border-[#003B36]/30 hover:shadow-lg sm:gap-4 sm:p-4"
+>
+  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6425E8]/10 text-[#6425E8]">
+    <Send size={20} />
+  </div>
+
+  <div className="min-w-0 flex-1">
+    <p className="text-xs text-[#696F70]">Email Me</p>
+    <p className="mt-1 max-w-full break-all text-[13px] font-semibold leading-5 text-[#171A1A] sm:text-sm">
+      sachindeveloper63@gmail.com
+    </p>
+  </div>
+
+  <ArrowUpRight
+    size={18}
+    className="shrink-0 text-[#003B36] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+  />
+</a>
             </div>
           </motion.div>
 

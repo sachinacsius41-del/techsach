@@ -70,6 +70,7 @@ function SectionHeading({ eyebrow, title, description }) {
 export default function Portfolio() {
   const [projects, setProjects] = useState([]);
   const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [categoryOpen, setCategoryOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
@@ -175,7 +176,6 @@ export default function Portfolio() {
 
   return (
     <div className="overflow-hidden bg-white text-[#171A1A]">
-
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#F5F7F5] px-5 pb-20 pt-28 sm:px-8 md:pb-28 md:pt-36">
         <div className="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-[#D9C8AE]/25 blur-3xl" />
@@ -193,7 +193,6 @@ export default function Portfolio() {
           </div>
 
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12">
-
             <motion.div
               initial="hidden"
               animate="visible"
@@ -378,7 +377,6 @@ export default function Portfolio() {
         className="scroll-mt-20 bg-white px-5 py-20 sm:px-8 md:py-28"
       >
         <div className="mx-auto max-w-7xl">
-
           <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Selected Work"
@@ -401,21 +399,129 @@ export default function Portfolio() {
 
           {/* CATEGORY FILTERS */}
           {!loading && projects.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E7EBE8] pb-6">
-              {categories.map((category) => (
+            <div className="mt-8 border-b border-[#E7EBE8] pb-6">
+              {/* MOBILE CUSTOM DROPDOWN */}
+              <div className="relative sm:hidden">
+                <label
+                  htmlFor="project-category"
+                  className="mb-2.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#07564E]"
+                >
+                  Explore by Category
+                </label>
+
                 <button
-                  key={category}
+                  id="project-category"
                   type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-4 py-2 text-xs font-semibold transition duration-300 sm:text-sm ${
-                    activeCategory === category
-                      ? "border-[#003B36] bg-[#003B36] text-white shadow-sm"
-                      : "border-[#E7EBE8] bg-white text-[#696F70] hover:border-[#07564E]/40 hover:bg-[#F5F7F5] hover:text-[#003B36]"
+                  aria-expanded={categoryOpen}
+                  aria-haspopup="listbox"
+                  onClick={() =>
+                    setCategoryOpen((previous) => !previous)
+                  }
+                  className={`flex w-full items-center justify-between rounded-2xl border bg-white px-5 py-4 text-left shadow-[0_5px_20px_rgba(0,59,54,0.05)] outline-none transition-all duration-300 ${
+                    categoryOpen
+                      ? "border-[#07564E] shadow-[0_8px_25px_rgba(0,59,54,0.09)]"
+                      : "border-[#003B36]/15 hover:border-[#07564E]/40"
                   }`}
                 >
-                  {category}
+                  <span className="text-sm font-semibold text-[#003B36]">
+                    {activeCategory}
+                  </span>
+
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F7F5] text-[#07564E] transition-transform duration-300 ${
+                      categoryOpen ? "rotate-180" : ""
+                    }`}
+                  >
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
                 </button>
-              ))}
+
+                <AnimatePresence>
+                  {categoryOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                      transition={{ duration: 0.18 }}
+                      role="listbox"
+                      aria-label="Project categories"
+                      className="absolute left-0 right-0 z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-[#E7EBE8] bg-white p-2 shadow-[0_15px_40px_rgba(0,59,54,0.12)]"
+                    >
+                      {categories.map((category) => {
+                        const isActive = activeCategory === category;
+
+                        return (
+                          <button
+                            key={category}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={() => {
+                              setActiveCategory(category);
+                              setCategoryOpen(false);
+                            }}
+                            className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm transition-all duration-200 ${
+                              isActive
+                                ? "bg-[#003B36] font-semibold text-white"
+                                : "bg-white font-medium text-[#696F70] hover:bg-[#F5F7F5] hover:text-[#003B36]"
+                            }`}
+                          >
+                            {category}
+
+                            {isActive && (
+                              <CheckCircle2
+                                size={17}
+                                className="shrink-0 text-white"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div className="mt-3 flex items-center justify-between">
+                  <span className="text-[11px] text-[#85899B]">
+                    Browse selected category
+                  </span>
+
+                  <span className="rounded-full bg-[#003B36]/[0.06] px-3 py-1 text-[10px] font-bold text-[#003B36]">
+                    {filteredProjects.length}{" "}
+                    {filteredProjects.length === 1 ? "Project" : "Projects"}
+                  </span>
+                </div>
+              </div>
+
+              {/* DESKTOP CATEGORY TABS */}
+              <div className="hidden flex-wrap items-center gap-2 sm:flex">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    aria-pressed={activeCategory === category}
+                    className={`rounded-full border px-5 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm ${
+                      activeCategory === category
+                        ? "border-[#003B36] bg-[#003B36] text-white shadow-[0_5px_15px_rgba(0,59,54,0.15)]"
+                        : "border-[#E7EBE8] bg-white text-[#696F70] hover:-translate-y-0.5 hover:border-[#07564E]/40 hover:bg-[#F5F7F5] hover:text-[#003B36]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
@@ -498,7 +604,7 @@ export default function Portfolio() {
                           event.currentTarget.onerror = null;
                           event.currentTarget.src = fallbackImage;
                         }}
-                        className="h-full w-full  transition duration-700 group-hover:scale-105"
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
 
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#003B36]/20 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
@@ -563,14 +669,14 @@ export default function Portfolio() {
 
                       {project.technologies?.length > 0 && (
                         <div className="mt-3 flex min-h-[27px] flex-wrap gap-1.5">
-                         {project.technologies.map((tech) => (
-  <span
-    key={tech}
-    className="rounded-full bg-[#F5F7F5] px-2.5 py-1 text-[9px] font-medium text-[#696F70]"
-  >
-    {tech}
-  </span>
-))}
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full bg-[#F5F7F5] px-2.5 py-1 text-[9px] font-medium text-[#696F70]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
                         </div>
                       )}
 
@@ -604,7 +710,6 @@ export default function Portfolio() {
       {/* PROJECT INQUIRY */}
       <section className="bg-[#F5F7F5] px-5 py-16 sm:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -671,164 +776,159 @@ export default function Portfolio() {
             </motion.div>
           </motion.div>
 
-          {/* COMPACT INQUIRY FORM */}
-         
-<motion.form
-  initial={{ opacity: 0, y: 25 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.15 }}
-  transition={{ duration: 0.6 }}
-  onSubmit={handleSubmit}
-  className="rounded-[24px] border border-[#E4E6EF] bg-white p-5 shadow-[0_15px_40px_rgba(23,26,43,0.06)] sm:p-7"
->
-  {/* FORM HEADER */}
-  <div className="mb-6">
-    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7765D8]">
-      Project Details
-    </span>
+          {/* INQUIRY FORM */}
+          <motion.form
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6 }}
+            onSubmit={handleSubmit}
+            className="rounded-[24px] border border-[#E4E6EF] bg-white p-5 shadow-[0_15px_40px_rgba(23,26,43,0.06)] sm:p-7"
+          >
+            <div className="mb-6">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7765D8]">
+                Project Details
+              </span>
 
-    <h3 className="mt-2 text-xl font-semibold text-[#171A2B] sm:text-2xl">
-      Tell Me About Your Project
-    </h3>
+              <h3 className="mt-2 text-xl font-semibold text-[#171A2B] sm:text-2xl">
+                Tell Me About Your Project
+              </h3>
 
-    <p className="mt-2 text-xs leading-6 text-[#85899B] sm:text-sm">
-      Fill in the details below to start a conversation.
-    </p>
-  </div>
+              <p className="mt-2 text-xs leading-6 text-[#85899B] sm:text-sm">
+                Fill in the details below to start a conversation.
+              </p>
+            </div>
 
-  {/* FORM FIELDS */}
-  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* NAME */}
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
+                  Your Name *
+                </label>
 
-    {/* NAME */}
-    <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
-        Your Name *
-      </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Enter your name"
+                  className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
+                />
+              </div>
 
-      <input
-        type="text"
-        name="name"
-        required
-        value={form.name}
-        onChange={handleChange}
-        placeholder="Enter your name"
-        className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
-      />
-    </div>
+              {/* PHONE */}
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
+                  Phone Number *
+                </label>
 
-    {/* PHONE */}
-    <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
-        Phone Number *
-      </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="Enter phone number"
+                  className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
+                />
+              </div>
 
-      <input
-        type="tel"
-        name="phone"
-        required
-        value={form.phone}
-        onChange={handleChange}
-        placeholder="Enter phone number"
-        className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
-      />
-    </div>
+              {/* EMAIL */}
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
+                  Email Address *
+                </label>
 
-    {/* EMAIL */}
-    <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
-        Email Address *
-      </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Enter your email address"
+                  className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
+                />
+              </div>
 
-      <input
-        type="email"
-        name="email"
-        required
-        value={form.email}
-        onChange={handleChange}
-        placeholder="Enter your email address"
-        className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
-      />
-    </div>
+              {/* SERVICE */}
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
+                  Select a Service *
+                </label>
 
-    {/* SERVICE */}
-    <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
-        Select a Service *
-      </label>
+                <select
+                  name="service"
+                  required
+                  value={form.service}
+                  onChange={handleChange}
+                  className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition focus:border-[#7765D8] focus:bg-white focus:ring-0"
+                >
+                  <option value="">Choose a service</option>
+                  <option value="Business Website Development">
+                    Business Website Development
+                  </option>
+                  <option value="E-Commerce Development">
+                    E-Commerce Development
+                  </option>
+                  <option value="Portfolio Website">
+                    Portfolio Website
+                  </option>
+                  <option value="Landing Page Development">
+                    Landing Page Development
+                  </option>
+                  <option value="WordPress Development">
+                    WordPress Development
+                  </option>
+                  <option value="Web Application Development">
+                    Web Application Development
+                  </option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
 
-      <select
-        name="service"
-        required
-        value={form.service}
-        onChange={handleChange}
-        className="w-full rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition focus:border-[#7765D8] focus:bg-white focus:ring-0"
-      >
-        <option value="">Choose a service</option>
-        <option value="Business Website Development">
-          Business Website Development
-        </option>
-        <option value="E-Commerce Development">
-          E-Commerce Development
-        </option>
-        <option value="Portfolio Website">
-          Portfolio Website
-        </option>
-        <option value="Landing Page Development">
-          Landing Page Development
-        </option>
-        <option value="WordPress Development">
-          WordPress Development
-        </option>
-        <option value="Web Application Development">
-          Web Application Development
-        </option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
+              {/* PROJECT REQUIREMENTS */}
+              <div className="sm:col-span-2">
+                <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
+                  Project Requirements *
+                </label>
 
-    {/* PROJECT REQUIREMENTS */}
-    <div className="sm:col-span-2">
-      <label className="mb-1.5 block text-xs font-semibold text-[#171A2B] sm:text-sm">
-        Project Requirements *
-      </label>
+                <textarea
+                  name="message"
+                  required
+                  rows={4}
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project, goals and requirements..."
+                  className="w-full resize-none rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
+                />
+              </div>
+            </div>
 
-      <textarea
-        name="message"
-        required
-        rows={4}
-        value={form.message}
-        onChange={handleChange}
-        placeholder="Tell me about your project, goals and requirements..."
-        className="w-full resize-none rounded-xl border border-[#E4E6EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#171A2B] outline-none transition placeholder:text-[#A0A3B0] focus:border-[#7765D8] focus:bg-white focus:ring-0"
-      />
-    </div>
-  </div>
+            {/* SUBMIT BUTTON */}
+            <button
+              type="submit"
+              disabled={submitState.loading}
+              className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#7765D8] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(119,101,216,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#6251C4] hover:shadow-[0_12px_25px_rgba(119,101,216,0.3)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            >
+              {submitState.loading ? "Sending..." : "Send Project Inquiry"}
+              <Send size={16} />
+            </button>
 
-  {/* SUBMIT BUTTON */}
-  <button
-    type="submit"
-    disabled={submitState.loading}
-    className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#7765D8] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(119,101,216,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#6251C4] hover:shadow-[0_12px_25px_rgba(119,101,216,0.3)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-  >
-    {submitState.loading ? "Sending..." : "Send Project Inquiry"}
-    <Send size={16} />
-  </button>
-
-  {/* SUBMISSION MESSAGE */}
-  {submitState.message && (
-    <p
-      role="status"
-      className={`mt-4 text-sm ${
-        submitState.error
-          ? "text-rose-600"
-          : "text-[#6251C4]"
-      }`}
-    >
-      {submitState.message}
-    </p>
-  )}
-</motion.form>
-
+            {/* SUBMISSION MESSAGE */}
+            {submitState.message && (
+              <p
+                role="status"
+                className={`mt-4 text-sm ${
+                  submitState.error
+                    ? "text-rose-600"
+                    : "text-[#6251C4]"
+                }`}
+              >
+                {submitState.message}
+              </p>
+            )}
+          </motion.form>
         </div>
       </section>
 

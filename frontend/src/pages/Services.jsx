@@ -462,7 +462,7 @@ export default function Services() {
     <div className="relative overflow-clip bg-white text-[#171A1A]">
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#F5F7F5] px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
+      <section className="relative isolate overflow-hidden bg-[#F5F7F5] px-4 pb-20 pt-32 sm:px-6 sm:pt-36 md:px-10 md:pb-28 md:pt-32">
         <div className="pointer-events-none absolute inset-0 opacity-[0.35]">
           <div
             className="absolute inset-0"
@@ -628,29 +628,32 @@ export default function Services() {
             </motion.div>
 
             <motion.div
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: { duration: 0.8, ease },
-                },
-              }}
-              className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-[#003B36]/10 pt-7"
-            >
-              {[
-                "Thoughtful Design",
-                "Responsive Development",
-                "Business-Focused Solutions",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2 text-[11px] font-medium text-[#696F70]"
-                >
-                  <CheckCircle2 size={15} className="text-[#6425E8]" />
-                  {item}
-                </div>
-              ))}
-            </motion.div>
+  variants={{
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { duration: 0.8, ease },
+    },
+  }}
+  className="mt-12 flex flex-col gap-3 border-t border-[#003B36]/10 pt-6 sm:mt-14 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-4 sm:pt-7"
+>
+  {[
+    "Thoughtful Design",
+    "Responsive Development",
+    "Business-Focused Solutions",
+  ].map((item) => (
+    <div
+      key={item}
+      className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#003B36]/10 bg-white/80 px-4 py-3 text-center text-xs font-medium text-[#696F70] shadow-sm sm:w-auto sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"
+    >
+      <CheckCircle2
+        size={16}
+        className="shrink-0 text-[#6425E8]"
+      />
+      <span>{item}</span>
+    </div>
+  ))}
+</motion.div>
           </motion.div>
 
           {/* HERO FLOATING INFO */}
