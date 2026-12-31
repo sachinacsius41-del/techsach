@@ -190,9 +190,7 @@ export default function MobileMenu({
             >
               <span className="h-px flex-1 border-t border-dashed border-[#003B36]/20" />
 
-              <span className="font-mono text-[9px] tracking-widest text-[#858B89]">
-                MENU / 06
-              </span>
+              
 
               <span className="h-px flex-1 border-t border-dashed border-[#003B36]/20" />
             </div>
