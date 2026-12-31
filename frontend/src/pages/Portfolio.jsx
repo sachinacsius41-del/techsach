@@ -248,41 +248,37 @@ export default function Portfolio() {
                 </a>
               </motion.div>
 
-              <motion.div
-                variants={fadeUp}
-                className="mt-12 flex flex-wrap items-center gap-7 border-t border-[#E7EBE8] pt-7"
-              >
-                <div>
-                  <p className="text-2xl font-semibold text-[#003B36]">
-                    {projects.length}+
-                  </p>
-                  <p className="mt-1 text-xs text-[#696F70]">
-                    Published Projects
-                  </p>
-                </div>
+             <motion.div
+  variants={fadeUp}
+  className="mt-12 grid grid-cols-1 gap-3 border-t border-[#E7EBE8] pt-7 sm:grid-cols-3 sm:gap-4"
+>
+  <div className="rounded-xl border border-[#DCEBE4] bg-[#EDF4F1] px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:bg-[#DCEBE4]">
+    <p className="text-2xl font-semibold text-[#003B36]">
+      {projects.length}+
+    </p>
+    <p className="mt-1 text-xs font-medium text-[#696F70]">
+      Published Projects
+    </p>
+  </div>
 
-                <div className="h-9 w-px bg-[#E7EBE8]" />
+  <div className="rounded-xl border border-[#DCEBE4] bg-[#EDF4F1] px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:bg-[#DCEBE4]">
+    <p className="text-2xl font-semibold text-[#003B36]">
+      {featuredCount}
+    </p>
+    <p className="mt-1 text-xs font-medium text-[#696F70]">
+      Featured Projects
+    </p>
+  </div>
 
-                <div>
-                  <p className="text-2xl font-semibold text-[#003B36]">
-                    {featuredCount}
-                  </p>
-                  <p className="mt-1 text-xs text-[#696F70]">
-                    Featured Projects
-                  </p>
-                </div>
-
-                <div className="h-9 w-px bg-[#E7EBE8]" />
-
-                <div>
-                  <p className="text-2xl font-semibold text-[#003B36]">
-                    Responsive
-                  </p>
-                  <p className="mt-1 text-xs text-[#696F70]">
-                    Across Devices
-                  </p>
-                </div>
-              </motion.div>
+  <div className="rounded-xl border border-[#DCEBE4] bg-[#EDF4F1] px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:bg-[#DCEBE4]">
+    <p className="text-2xl font-semibold text-[#003B36]">
+      Responsive
+    </p>
+    <p className="mt-1 text-xs font-medium text-[#696F70]">
+      Across Devices
+    </p>
+  </div>
+</motion.div>
             </motion.div>
 
             {/* HERO IMAGE */}
