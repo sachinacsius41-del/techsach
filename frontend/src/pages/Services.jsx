@@ -1066,11 +1066,11 @@ export default function Services() {
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-[#929A96]">Email Me</p>
-                  <p className="mt-1 break-all text-sm font-semibold text-[#171A1A]">
-                    sachindeveloper63@gmail.com
-                  </p>
-                </div>
+  <p className="text-xs text-[#929A96]">Email Me</p>
+  <p className="mt-1 whitespace-nowrap text-[12px] font-semibold text-[#171A1A] sm:text-sm">
+    sachindeveloper63@gmail.com
+  </p>
+</div>
 
                 <ArrowUpRight
                   size={18}
