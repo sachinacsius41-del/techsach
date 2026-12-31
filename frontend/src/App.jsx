@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import MainLayout from "./components/layout/MainLayout";
 import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
+import FloatingSparkles from "./components/common/FloatingSparkles";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -48,6 +49,9 @@ export default function App() {
     <>
       {/* CUSTOM MONGODB ANALYTICS */}
       <AnalyticsTracker />
+
+      {/* GLOBAL FLOATING SPARKLES */}
+      <FloatingSparkles />
 
       <Routes>
         {/* ADMIN */}
