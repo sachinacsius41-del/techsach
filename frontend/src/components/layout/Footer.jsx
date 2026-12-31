@@ -318,7 +318,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="flex flex-col justify-between gap-2 pt-5 text-[10px] text-[#858B89] sm:flex-row sm:items-center">
           <p className="w-fit rounded-md border border-[#E7EBE8] bg-[#EDF4F1] px-2 py-1 transition-all duration-300 hover:border-[#B7CEC4] hover:bg-[#DCEBE4] hover:text-[#003B36]">
-            © {year} Freelancer Sachin. All rights reserved.
+            © {year} Techsach. All rights reserved.
           </p>
 
           <p className="w-fit rounded-md border border-[#E7EBE8] bg-[#EDF4F1] px-2 py-1 transition-all duration-300 hover:border-[#B7CEC4] hover:bg-[#DCEBE4] hover:text-[#003B36]">
