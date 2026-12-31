@@ -1,31 +1,11 @@
-import { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Outlet, useOutletContext } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
 import AdminHeader from "./AdminHeader";
-import adminService from "../services/adminService";
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [admin, setAdmin] = useState(null);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    let active = true;
-
-    adminService
-      .me()
-      .then(({ data }) => {
-        if (active) setAdmin(data.admin);
-      })
-      .catch(() => {
-        localStorage.removeItem("techsach_admin_token");
-        navigate("/admin/login", { replace: true });
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [navigate]);
+  const { admin } = useOutletContext();
 
   return (
     <div className="min-h-screen bg-[#F8F7F4] text-[#29251F]">

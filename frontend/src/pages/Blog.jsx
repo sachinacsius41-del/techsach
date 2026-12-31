@@ -14,7 +14,10 @@ import {
 } from "lucide-react";
 import api from "../services/api";
 
+// =====================================
 // ANIMATIONS
+// =====================================
+
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: {
@@ -31,8 +34,10 @@ const CATEGORIES = [
   "JavaScript",
 ];
 
-// Demo images are fallbacks only.
-// Admin coverImage always takes priority.
+// =====================================
+// THEME COLORS
+// =====================================
+
 const DEMO_IMAGES = [
   "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&q=85",
   "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&q=85",
@@ -87,7 +92,10 @@ const getPostImage = (post, index) => {
   return DEMO_IMAGES[index % DEMO_IMAGES.length];
 };
 
+// =====================================
 // BLOG CARD
+// =====================================
+
 function BlogCard({ post, index }) {
   const [image, setImage] = useState(getPostImage(post, index));
 
@@ -116,11 +124,11 @@ function BlogCard({ post, index }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.3 }}
-      className="group overflow-hidden rounded-3xl border border-[#E7EBE8] bg-white transition duration-300 hover:-translate-y-2 hover:border-[#D7C8F8] hover:shadow-xl hover:shadow-[#6425E8]/10"
+      className="group overflow-hidden rounded-3xl border border-[#E7EBE8] bg-white transition duration-300 hover:-translate-y-2 hover:border-[#07564E]/30 hover:shadow-xl hover:shadow-[#003B36]/10"
     >
       <Link
         to={`/blog/${post.slug}`}
-        className="relative block h-56 overflow-hidden bg-[#EEE9F8]"
+        className="relative block h-56 overflow-hidden bg-[#F5F7F5]"
       >
         <img
           src={image}
@@ -130,7 +138,7 @@ function BlogCard({ post, index }) {
           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
         />
 
-        <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-[11px] font-bold text-[#6425E8] shadow">
+        <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-[11px] font-bold text-[#003B36] shadow">
           {Array.isArray(post.category)
             ? post.category[0] || "Development"
             : post.category || "Development"}
@@ -144,7 +152,7 @@ function BlogCard({ post, index }) {
         </div>
 
         <Link to={`/blog/${post.slug}`}>
-          <h2 className="line-clamp-2 text-xl font-extrabold leading-snug text-[#171A1A] transition hover:text-[#6425E8]">
+          <h2 className="line-clamp-2 text-xl font-extrabold leading-snug text-[#171A1A] transition hover:text-[#07564E]">
             {post.title}
           </h2>
         </Link>
@@ -158,7 +166,7 @@ function BlogCard({ post, index }) {
             {tags.slice(0, 3).map((tag, i) => (
               <span
                 key={`${tag}-${i}`}
-                className="rounded-full bg-[#F3EFFC] px-3 py-1.5 text-[10px] font-semibold text-[#6425E8]"
+                className="rounded-full bg-[#F5F7F5] px-3 py-1.5 text-[10px] font-semibold text-[#07564E]"
               >
                 #{tag}
               </span>
@@ -168,7 +176,7 @@ function BlogCard({ post, index }) {
 
         <Link
           to={`/blog/${post.slug}`}
-          className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#6425E8] transition-all hover:gap-3"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#003B36] transition-all hover:gap-3 hover:text-[#07564E]"
         >
           Read article
           <ArrowRight size={16} />
@@ -178,7 +186,10 @@ function BlogCard({ post, index }) {
   );
 }
 
+// =====================================
 // MAIN BLOG PAGE
+// =====================================
+
 export default function Blog() {
   const [blogs, setBlogs] = useState([]);
   const [search, setSearch] = useState("");
@@ -274,7 +285,7 @@ export default function Blog() {
 
       {/* HERO */}
       <section className="relative px-5 pb-20 pt-28 sm:px-8 lg:pb-28 lg:pt-36">
-        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#6425E8]/10 blur-3xl" />
+        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#003B36]/10 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <motion.div
@@ -289,7 +300,7 @@ export default function Blog() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E9E2FA] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6425E8]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E7EBE8] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#003B36]"
             >
               <BookOpen size={15} />
               TECHSACH Journal
@@ -300,7 +311,7 @@ export default function Blog() {
               className="mt-7 text-4xl font-extrabold leading-tight text-[#171A1A] sm:text-5xl lg:text-6xl"
             >
               Learn. Build.
-              <span className="block text-[#6425E8]">
+              <span className="block text-[#003B36]">
                 Keep growing.
               </span>
             </motion.h1>
@@ -316,7 +327,7 @@ export default function Blog() {
             <motion.a
               variants={fadeUp}
               href="#articles"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#6425E8] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-[#6425E8]/20 transition hover:-translate-y-1 hover:bg-[#511AC6]"
+              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#003B36] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-[#003B36]/20 transition hover:-translate-y-1 hover:bg-[#07564E]"
             >
               Explore articles
               <ArrowRight size={17} />
@@ -329,7 +340,7 @@ export default function Blog() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-[#6425E8]/10">
+            <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-[#003B36]/10">
               <img
                 src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=90"
                 alt="Developer working on a computer"
@@ -339,7 +350,7 @@ export default function Blog() {
 
             <div className="absolute -bottom-5 -left-3 rounded-2xl border border-[#E7EBE8] bg-white p-5 shadow-xl sm:-left-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2EBFF] text-[#6425E8]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F7F5] text-[#003B36]">
                   <Code2 size={22} />
                 </div>
 
@@ -371,14 +382,14 @@ export default function Blog() {
             viewport={{ once: true }}
             className="mx-auto max-w-2xl text-center"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F0EAFE] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6425E8]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#003B36]/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#003B36]">
               <Sparkles size={14} />
               Our knowledge hub
             </span>
 
             <h2 className="mt-5 text-3xl font-extrabold text-[#171A1A] sm:text-4xl lg:text-5xl">
               Explore our latest{" "}
-              <span className="text-[#6425E8]">articles.</span>
+              <span className="text-[#003B36]">articles.</span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-[#696F70] sm:text-base">
@@ -390,7 +401,7 @@ export default function Blog() {
           {/* SEARCH */}
           <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex h-14 flex-1 items-center gap-3 rounded-2xl border border-[#E7EBE8] bg-white px-5 shadow-sm">
-              <Search size={19} className="shrink-0 text-[#6425E8]" />
+              <Search size={19} className="shrink-0 text-[#003B36]" />
 
               <input
                 type="search"
@@ -405,7 +416,7 @@ export default function Blog() {
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label="Clear search"
-                  className="text-[#858B89] hover:text-[#6425E8]"
+                  className="text-[#858B89] transition hover:text-[#D7263D]"
                 >
                   <X size={18} />
                 </button>
@@ -429,8 +440,8 @@ export default function Blog() {
                 aria-pressed={normalize(category) === normalize(item)}
                 className={`rounded-full border px-5 py-3 text-xs font-bold transition ${
                   normalize(category) === normalize(item)
-                    ? "border-[#6425E8] bg-[#6425E8] text-white shadow-lg shadow-[#6425E8]/15"
-                    : "border-[#E7EBE8] bg-white text-[#696F70] hover:border-[#6425E8] hover:text-[#6425E8]"
+                    ? "border-[#003B36] bg-[#003B36] text-white shadow-lg shadow-[#003B36]/15"
+                    : "border-[#E7EBE8] bg-white text-[#696F70] hover:border-[#003B36] hover:text-[#003B36]"
                 }`}
               >
                 {item}
@@ -446,18 +457,18 @@ export default function Blog() {
                   key={item}
                   className="overflow-hidden rounded-3xl bg-white"
                 >
-                  <div className="h-56 animate-pulse bg-[#EAE6F2]" />
+                  <div className="h-56 animate-pulse bg-[#E7EBE8]" />
                   <div className="space-y-4 p-6">
-                    <div className="h-5 w-3/4 animate-pulse rounded bg-[#EAE6F2]" />
-                    <div className="h-4 w-full animate-pulse rounded bg-[#EAE6F2]" />
-                    <div className="h-4 w-1/2 animate-pulse rounded bg-[#EAE6F2]" />
+                    <div className="h-5 w-3/4 animate-pulse rounded bg-[#E7EBE8]" />
+                    <div className="h-4 w-full animate-pulse rounded bg-[#E7EBE8]" />
+                    <div className="h-4 w-1/2 animate-pulse rounded bg-[#E7EBE8]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : error ? (
             <div className="mt-12 rounded-3xl border border-red-100 bg-white p-10 text-center">
-              <p className="font-semibold text-red-600">
+              <p className="font-semibold text-[#D7263D]">
                 {error}
               </p>
             </div>
@@ -478,7 +489,7 @@ export default function Blog() {
             </motion.div>
           ) : (
             <div className="mt-12 rounded-3xl border border-[#E7EBE8] bg-white px-6 py-16 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F2EBFF] text-[#6425E8]">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#003B36]/10 text-[#003B36]">
                 <Search size={27} />
               </div>
 
@@ -493,7 +504,7 @@ export default function Blog() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-7 rounded-xl bg-[#6425E8] px-6 py-3 text-sm font-bold text-white hover:bg-[#511AC6]"
+                className="mt-7 rounded-xl bg-[#003B36] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#07564E]"
               >
                 Clear filters
               </button>
@@ -511,7 +522,7 @@ export default function Blog() {
           variants={fadeUp}
           className="mx-auto max-w-7xl rounded-3xl border border-[#E7EBE8] bg-white px-6 py-14 text-center shadow-[0_15px_45px_rgba(23,26,26,0.04)] sm:px-12 sm:py-16"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0ECFF] text-[#6425E8]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003B36]/10 text-[#003B36]">
             <Sparkles size={22} />
           </div>
 
@@ -528,7 +539,7 @@ export default function Blog() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171A1A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#6425E8]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#003B36] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#07564E]"
             >
               Get Started
               <ArrowUpRight size={17} />
@@ -536,7 +547,7 @@ export default function Blog() {
 
             <Link
               to="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E7EBE8] px-7 py-4 text-sm font-bold text-[#171A1A] transition hover:border-[#6425E8] hover:text-[#6425E8]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E7EBE8] px-7 py-4 text-sm font-bold text-[#171A1A] transition hover:border-[#003B36] hover:text-[#003B36]"
             >
               Our Services
               <ArrowRight size={17} />

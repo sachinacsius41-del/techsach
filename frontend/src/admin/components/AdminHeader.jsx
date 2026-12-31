@@ -1,12 +1,20 @@
 import { Menu, LogOut, ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import adminAuthService from "../services/adminAuthService";
 
 export default function AdminHeader({ admin, onMenuClick }) {
   const navigate = useNavigate();
 
-  function logout() {
-    localStorage.removeItem("techsach_admin_token");
-    navigate("/admin/login", { replace: true });
+  async function logout() {
+    try {
+      await adminAuthService.logout();
+    } catch (error) {
+      // Redirect even if the session has already expired on the server.
+      console.error("Admin logout request failed:", error);
+    } finally {
+      localStorage.removeItem("techsach_admin_token");
+      navigate("/admin/login", { replace: true });
+    }
   }
 
   return (

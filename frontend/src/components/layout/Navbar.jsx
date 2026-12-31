@@ -9,6 +9,7 @@
     MessageCircle,
     Mail,
     X,
+    ArrowDown, ArrowUp,
     ChevronDown,
   } from "lucide-react";
   import MobileMenu from "./MobileMenu";
@@ -304,16 +305,24 @@
             <div className="flex shrink-0 items-center gap-3">
               {/* CONNECT BUTTON */}
               <div ref={socialRef} className="relative hidden sm:block">
-                <button
-                  type="button"
-                  onClick={() => setSocialOpen((prev) => !prev)}
-                  aria-expanded={socialOpen}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(6,43,45,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D71932] ${
-                    socialOpen ? "bg-[#D71932]" : "bg-[#062B2D]"
-                  }`}
-                >
-                  Connect <ArrowUpRight size={15} />
-                </button>
+                  <button
+    type="button"
+    onClick={() => setSocialOpen((prev) => !prev)}
+    aria-expanded={socialOpen}
+    className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(6,43,45,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D71932] ${
+      socialOpen ? "bg-[#D71932]" : "bg-[#062B2D]"
+    }`}
+  >
+    Connect
+
+    <ChevronDown
+      size={16}
+      strokeWidth={2.2}
+      className={`transition-transform duration-300 ${
+        socialOpen ? "rotate-180" : "rotate-0"
+      }`}
+    />
+  </button>
 
                 {socialOpen && (
                   <div className="absolute right-0 top-[calc(100%+12px)] z-[110] w-[270px] rounded-2xl border border-[#E7EBE8] bg-white p-3 shadow-[0_12px_35px_rgba(6,43,45,0.14)]">

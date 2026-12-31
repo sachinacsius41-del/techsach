@@ -1,6 +1,9 @@
-
 {
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://techsach.onrender.com/api/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/"

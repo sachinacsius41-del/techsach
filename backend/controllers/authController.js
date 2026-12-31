@@ -1,58 +1,90 @@
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import Admin from "../models/Admin.js";
 
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import Admin from '../models/Admin.js';
+const COOKIE_NAME = "adminToken";
+const SESSION_DURATION = 24 * 60 * 60 * 1000;
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  path: "/",
+  maxAge: SESSION_DURATION,
+};
+
+const clearCookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  path: "/",
+};
 
 export async function login(req, res) {
-  const email = String(req.body.email || '')
+  const email = String(req.body?.email || "")
     .trim()
     .toLowerCase();
 
-  const password = String(req.body.password || '');
+  const password = String(req.body?.password || "");
 
   if (!email || !password) {
     return res.status(400).json({
-      message: 'Email and password are required.',
+      message: "Email and password are required.",
     });
   }
 
-  const admin = await Admin.findOne({ email }).select(
-    '+password tokenVersion'
-  );
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    return res.status(500).json({
+      message: "Authentication is not configured.",
+    });
+  }
 
-  if (
-    !admin ||
-    !(await bcrypt.compare(password, admin.password))
-  ) {
+  const admin = await Admin.findOne({ email }).select("+password");
+
+  if (!admin || !(await bcrypt.compare(password, admin.password))) {
     return res.status(401).json({
-      message: 'Invalid email or password.',
+      message: "Invalid email or password.",
+    });
+  }
+
+  if (admin.role !== "admin") {
+    return res.status(403).json({
+      message: "Admin access denied.",
     });
   }
 
   const token = jwt.sign(
     {
-      id: admin._id,
-      role: 'admin',
-      tokenVersion: admin.tokenVersion || 0,
+      id: admin._id.toString(),
+      role: "admin",
+      tokenVersion: Number(admin.tokenVersion || 0),
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: process.env.JWT_EXPIRES_IN || '1d',
+      expiresIn: "1d",
+      algorithm: "HS256",
     }
   );
 
-  res.json({
-    token,
+  res.cookie(COOKIE_NAME, token, cookieOptions);
+
+  return res.json({
+    success: true,
+    message: "Login successful.",
     admin: {
       id: admin._id,
       name: admin.name,
       email: admin.email,
+      role: admin.role,
     },
   });
 }
 
 export function me(req, res) {
-  res.json({
+  return res.json({
+    success: true,
     admin: {
       id: req.admin._id,
       name: req.admin.name,
@@ -62,22 +94,36 @@ export function me(req, res) {
   });
 }
 
-export async function changePassword(req, res) {
-  const currentPassword = String(
-    req.body.currentPassword || ''
+export async function logout(req, res) {
+  await Admin.updateOne(
+    { _id: req.admin._id },
+    { $inc: { tokenVersion: 1 } }
   );
 
-  const newPassword = String(req.body.newPassword || '');
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
+
+  return res.json({
+    success: true,
+    message: "Logged out successfully.",
+  });
+}
+
+export async function changePassword(req, res) {
+  const currentPassword = String(
+    req.body?.currentPassword || ""
+  );
+
+  const newPassword = String(req.body?.newPassword || "");
 
   if (!currentPassword || !newPassword) {
     return res.status(400).json({
-      message: 'Current and new passwords are required.',
+      message: "Current and new passwords are required.",
     });
   }
 
-  if (newPassword.length < 10 || newPassword.length > 128) {
+  if (newPassword.length < 12 || newPassword.length > 128) {
     return res.status(400).json({
-      message: 'New password must contain 10 to 128 characters.',
+      message: "New password must contain 12 to 128 characters.",
     });
   }
 
@@ -87,18 +133,17 @@ export async function changePassword(req, res) {
     !/[0-9]/.test(newPassword)
   ) {
     return res.status(400).json({
-      message:
-        'Use uppercase, lowercase and numeric characters in your new password.',
+      message: "Use uppercase, lowercase and numeric characters.",
     });
   }
 
   const admin = await Admin.findById(req.admin._id).select(
-    '+password tokenVersion'
+    "+password tokenVersion"
   );
 
   if (!admin) {
     return res.status(404).json({
-      message: 'Admin account not found.',
+      message: "Admin account not found.",
     });
   }
 
@@ -109,7 +154,7 @@ export async function changePassword(req, res) {
 
   if (!matches) {
     return res.status(401).json({
-      message: 'Your current password is incorrect.',
+      message: "Your current password is incorrect.",
     });
   }
 
@@ -120,17 +165,21 @@ export async function changePassword(req, res) {
 
   if (samePassword) {
     return res.status(400).json({
-      message: 'Choose a password different from your current password.',
+      message:
+        "Choose a password different from your current password.",
     });
   }
 
   admin.password = await bcrypt.hash(newPassword, 12);
-  admin.tokenVersion = (admin.tokenVersion || 0) + 1;
+  admin.tokenVersion = Number(admin.tokenVersion || 0) + 1;
 
   await admin.save();
 
-  res.json({
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
+
+  return res.json({
+    success: true,
     message:
-      'Password changed successfully. Please sign in again.',
+      "Password changed successfully. Please sign in again.",
   });
 }

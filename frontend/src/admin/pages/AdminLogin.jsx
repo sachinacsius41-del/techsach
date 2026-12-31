@@ -7,7 +7,7 @@ import {
   EyeOff,
   ShieldCheck,
 } from "lucide-react";
-import adminService from "../services/adminService";
+import adminAuthService from "../services/adminAuthService";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -20,18 +20,50 @@ export default function AdminLogin() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+
     setError("");
     setBusy(true);
 
     try {
-      const { data } = await adminService.login({ email, password });
+      const response = await adminAuthService.login({
+        email: email.trim().toLowerCase(),
+        password,
+      });
 
-      localStorage.setItem("techsach_admin_token", data.token);
+      console.log("TECHSACH admin login successful:", {
+        status: response.status,
+        message: response.data?.message,
+      });
+
+      // Remove token left by the previous localStorage-based auth flow.
+      localStorage.removeItem("techsach_admin_token");
+
       navigate("/admin", { replace: true });
     } catch (err) {
+      console.group("TECHSACH ADMIN LOGIN ERROR");
+
+      console.log("Full error:", err);
+      console.log(
+        "Request URL:",
+        `${err.config?.baseURL || ""}${err.config?.url || ""}`
+      );
+      console.log("Response status:", err.response?.status);
+      console.log(
+  "Response data:",
+  JSON.stringify(err.response?.data, null, 2)
+);
+      console.log("Error code:", err.code);
+      console.log("Error message:", err.message);
+
+      console.groupEnd();
+
+      const responseMessage = err.response?.data?.message;
+
       setError(
-        err.response?.data?.message ||
-          "Unable to sign in. Please try again."
+        responseMessage ||
+          (err.response
+            ? `Login failed (${err.response.status}). Please try again.`
+            : "Cannot reach the server. Check your API URL and backend status.")
       );
     } finally {
       setBusy(false);

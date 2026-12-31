@@ -25,6 +25,10 @@ const initialForm = {
   message: "",
 };
 
+// =====================================
+// ANIMATIONS
+// =====================================
+
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
   visible: {
@@ -63,6 +67,10 @@ const stagger = {
   },
 };
 
+// =====================================
+// CONTACT INFORMATION
+// =====================================
+
 const contactItems = [
   {
     title: "Contact at",
@@ -88,10 +96,14 @@ const contactItems = [
   },
 ];
 
+// =====================================
+// SECTION HEADING
+// =====================================
+
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="max-w-2xl">
-      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#6425E8]">
+      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#003B36]">
         <span className="h-1.5 w-1.5 rounded-full bg-[#D7263D]" />
         {eyebrow}
       </span>
@@ -109,9 +121,18 @@ function SectionHeading({ eyebrow, title, description }) {
   );
 }
 
+// =====================================
+// MAIN CONTACT PAGE
+// =====================================
+
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
-  const [submitState, setSubmitState] = useState({ loading: false, message: "", error: false });
+
+  const [submitState, setSubmitState] = useState({
+    loading: false,
+    message: "",
+    error: false,
+  });
 
   const handleChange = (event) => {
     setForm((previous) => ({
@@ -122,7 +143,13 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitState({ loading: true, message: "", error: false });
+
+    setSubmitState({
+      loading: true,
+      message: "",
+      error: false,
+    });
+
     try {
       const { data } = await contactService.submit({
         name: form.name,
@@ -131,10 +158,24 @@ export default function Contact() {
         service: form.subject,
         message: form.message,
       });
-      setSubmitState({ loading: false, message: data.message || "Your enquiry has been sent successfully.", error: false });
+
+      setSubmitState({
+        loading: false,
+        message:
+          data.message ||
+          "Your enquiry has been sent successfully.",
+        error: false,
+      });
+
       setForm(initialForm);
     } catch (error) {
-      setSubmitState({ loading: false, message: error.response?.data?.message || "Unable to send your enquiry. Please try again.", error: true });
+      setSubmitState({
+        loading: false,
+        message:
+          error.response?.data?.message ||
+          "Unable to send your enquiry. Please try again.",
+        error: true,
+      });
     }
   };
 
@@ -144,37 +185,57 @@ export default function Contact() {
   return (
     <div className="overflow-hidden bg-white text-[#171A1A]">
 
-      {/* HERO */}
+      {/* =====================================
+          HERO
+      ===================================== */}
+
       <section className="relative overflow-hidden bg-[#F5F7F5] px-5 pb-20 pt-28 sm:px-8 md:pb-28 md:pt-36">
-        <div className="pointer-events-none absolute -right-24 -top-20 h-80 w-80 rounded-full bg-[#B7A1FF]/15 blur-3xl" />
+
+        <div className="pointer-events-none absolute -right-24 -top-20 h-80 w-80 rounded-full bg-[#003B36]/10 blur-3xl" />
+
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-[#D7263D]/[0.06] blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
+
+          {/* BREADCRUMB */}
+
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeUp}
             className="mb-10 flex items-center gap-2 text-xs font-medium text-[#696F70] sm:text-sm"
           >
-            <Link to="/" className="transition hover:text-[#6425E8]">
+            <Link
+              to="/"
+              className="transition hover:text-[#003B36]"
+            >
               Home
             </Link>
+
             <span className="text-[#A0A5A2]">/</span>
-            <span className="font-semibold text-[#171A1A]">Contact</span>
+
+            <span className="font-semibold text-[#171A1A]">
+              Contact
+            </span>
           </motion.div>
 
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
 
             {/* HERO CONTENT */}
+
             <motion.div
               variants={stagger}
               initial="hidden"
               animate="visible"
               className="max-w-2xl"
             >
+
               <motion.div variants={fadeUp}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#E7EBE8] bg-white px-4 py-2 text-xs font-bold text-[#6425E8] shadow-sm sm:text-sm">
-                  <Sparkles size={15} className="text-[#D7263D]" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#E7EBE8] bg-white px-4 py-2 text-xs font-bold text-[#003B36] shadow-sm sm:text-sm">
+                  <Sparkles
+                    size={15}
+                    className="text-[#D7263D]"
+                  />
                   Get in Touch
                 </span>
               </motion.div>
@@ -184,7 +245,8 @@ export default function Contact() {
                 className="mt-7 text-4xl font-bold leading-[1.12] tracking-tight text-[#171A1A] sm:text-5xl lg:text-6xl"
               >
                 Let's Talk About
-                <span className="mt-2 block text-[#6425E8]">
+
+                <span className="mt-2 block text-[#003B36]">
                   Your Next Big Idea.
                 </span>
               </motion.h1>
@@ -204,7 +266,7 @@ export default function Contact() {
               >
                 <a
                   href="#contact-form"
-                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#171A1A] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#6425E8] hover:shadow-lg hover:shadow-[#6425E8]/15"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#003B36] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#07564E] hover:shadow-lg hover:shadow-[#003B36]/15"
                 >
                   Let's Talk
                   <ArrowUpRight size={17} />
@@ -212,7 +274,7 @@ export default function Contact() {
 
                 <Link
                   to="/services"
-                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#E7EBE8] bg-white px-7 py-4 text-sm font-semibold text-[#171A1A] transition hover:-translate-y-1 hover:border-[#6425E8]/40 hover:text-[#6425E8]"
+                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#E7EBE8] bg-white px-7 py-4 text-sm font-semibold text-[#171A1A] transition hover:-translate-y-1 hover:border-[#003B36]/40 hover:text-[#003B36]"
                 >
                   Explore Services
                   <ArrowRight size={17} />
@@ -224,40 +286,57 @@ export default function Contact() {
                 className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs font-medium text-[#696F70]"
               >
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#6425E8]" />
+                  <CheckCircle2
+                    size={15}
+                    className="text-[#003B36]"
+                  />
                   Professional Solutions
                 </span>
+
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#6425E8]" />
+                  <CheckCircle2
+                    size={15}
+                    className="text-[#003B36]"
+                  />
                   Responsive Websites
                 </span>
+
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#6425E8]" />
+                  <CheckCircle2
+                    size={15}
+                    className="text-[#003B36]"
+                  />
                   Worldwide Projects
                 </span>
               </motion.div>
             </motion.div>
 
             {/* HERO IMAGE COMPOSITION */}
+
             <motion.div
               initial="hidden"
               animate="visible"
               variants={fadeRight}
               className="relative mx-auto w-full max-w-xl pb-12 pr-3 sm:pb-14 sm:pr-5 lg:mx-0 lg:max-w-none"
             >
+
               <motion.div
-                animate={{ rotate: [0, 5, 0], scale: [1, 1.04, 1] }}
+                animate={{
+                  rotate: [0, 5, 0],
+                  scale: [1, 1.04, 1],
+                }}
                 transition={{
                   duration: 9,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="pointer-events-none absolute -right-3 -top-5 h-28 w-28 rounded-full border border-[#B7A1FF]/50"
+                className="pointer-events-none absolute -right-3 -top-5 h-28 w-28 rounded-full border border-[#003B36]/30"
               />
 
               <div className="pointer-events-none absolute -bottom-2 -left-5 h-32 w-32 rounded-full bg-[#D7263D]/[0.07] blur-2xl" />
 
-              {/* Main image */}
+              {/* MAIN IMAGE */}
+
               <motion.div
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.35 }}
@@ -276,16 +355,19 @@ export default function Contact() {
                   <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/75">
                     Creative Digital Solutions
                   </span>
+
                   <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
                     Your Vision. Our Expertise.
                   </h2>
+
                   <p className="mt-2 max-w-xs text-xs leading-6 text-white/80 sm:text-sm">
                     Let's create something meaningful for your business.
                   </p>
                 </div>
               </motion.div>
 
-              {/* Floating laptop image */}
+              {/* FLOATING LAPTOP IMAGE */}
+
               <motion.div
                 animate={{ y: [0, -12, 0] }}
                 transition={{
@@ -301,14 +383,17 @@ export default function Contact() {
                   className="h-28 w-full object-cover sm:h-36"
                   loading="lazy"
                 />
+
                 <div className="flex items-center gap-2 px-3 py-3 sm:px-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0ECFF] text-[#6425E8]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#003B36]/10 text-[#003B36]">
                     <Globe size={15} />
                   </span>
+
                   <div className="min-w-0">
                     <p className="truncate text-[10px] font-bold text-[#171A1A] sm:text-xs">
                       Web Development
                     </p>
+
                     <p className="mt-0.5 text-[9px] text-[#696F70] sm:text-[10px]">
                       Built around your goals
                     </p>
@@ -316,7 +401,8 @@ export default function Contact() {
                 </div>
               </motion.div>
 
-              {/* Floating availability card */}
+              {/* FLOATING AVAILABILITY CARD */}
+
               <motion.div
                 animate={{ y: [0, 9, 0] }}
                 transition={{
@@ -328,27 +414,34 @@ export default function Contact() {
                 className="absolute -right-1 bottom-10 z-20 rounded-2xl border border-[#E7EBE8] bg-white p-3 shadow-lg sm:-right-2 sm:bottom-16 sm:p-4"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F0ECFF] text-[#6425E8]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#003B36]/10 text-[#003B36]">
                     <CheckCircle2 size={18} />
                   </span>
+
                   <div>
                     <p className="text-[10px] font-bold text-[#171A1A] sm:text-xs">
                       Available for Projects
                     </p>
+
                     <p className="mt-1 text-[9px] text-[#696F70] sm:text-[10px]">
                       Let's collaborate
                     </p>
                   </div>
                 </div>
               </motion.div>
+
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT INFORMATION */}
+      {/* =====================================
+          CONTACT INFORMATION
+      ===================================== */}
+
       <section className="bg-white px-5 py-20 sm:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
+
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -380,9 +473,9 @@ export default function Contact() {
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noreferrer" : undefined}
                   whileHover={{ y: -7 }}
-                  className="group rounded-3xl border border-[#E7EBE8] bg-white p-6 transition duration-300 hover:border-[#B7A1FF] hover:shadow-[0_18px_45px_rgba(23,26,26,0.07)] sm:p-8"
+                  className="group rounded-3xl border border-[#E7EBE8] bg-white p-6 transition duration-300 hover:border-[#07564E]/40 hover:shadow-[0_18px_45px_rgba(23,26,26,0.07)] sm:p-8"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0ECFF] text-[#6425E8] transition duration-300 group-hover:bg-[#6425E8] group-hover:text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003B36]/10 text-[#003B36] transition duration-300 group-hover:bg-[#003B36] group-hover:text-white">
                     <Icon size={21} strokeWidth={1.7} />
                   </div>
 
@@ -398,8 +491,9 @@ export default function Contact() {
                     {item.detail}
                   </p>
 
-                  <div className="mt-6 flex items-center gap-2 text-xs font-bold text-[#6425E8]">
+                  <div className="mt-6 flex items-center gap-2 text-xs font-bold text-[#003B36]">
                     Get in Touch
+
                     <ArrowUpRight
                       size={15}
                       className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -412,12 +506,16 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* CONTACT FORM */}
+      {/* =====================================
+          CONTACT FORM
+      ===================================== */}
+
       <section
         id="contact-form"
         className="scroll-mt-24 bg-[#F5F7F5] px-5 py-20 sm:px-8 md:py-24"
       >
         <div className="mx-auto max-w-7xl">
+
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -432,10 +530,10 @@ export default function Contact() {
             />
           </motion.div>
 
-          {/* Equal height columns */}
           <div className="grid items-stretch gap-7 lg:grid-cols-[0.85fr_1.15fr]">
 
-            {/* Left information panel */}
+            {/* LEFT INFORMATION PANEL */}
+
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -444,14 +542,15 @@ export default function Contact() {
               className="flex h-full flex-col rounded-3xl border border-[#E7EBE8] bg-white p-7 shadow-[0_15px_45px_rgba(23,26,26,0.04)] sm:p-9 lg:p-10"
             >
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#E7EBE8] bg-[#F5F7F5] px-4 py-2 text-xs font-semibold text-[#6425E8]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#E7EBE8] bg-[#F5F7F5] px-4 py-2 text-xs font-semibold text-[#003B36]">
                   <Sparkles size={14} />
                   Let's Work Together
                 </span>
 
                 <h3 className="mt-7 text-2xl font-bold leading-snug text-[#171A1A] sm:text-3xl">
                   Have a project in mind?
-                  <span className="mt-1 block text-[#6425E8]">
+
+                  <span className="mt-1 block text-[#003B36]">
                     Let's make it happen.
                   </span>
                 </h3>
@@ -464,15 +563,20 @@ export default function Contact() {
               </div>
 
               <div className="mt-9 space-y-6">
+
                 <a
                   href="tel:+916386612776"
                   className="group flex items-center gap-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6425E8] transition group-hover:bg-[#6425E8] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36] transition group-hover:bg-[#003B36] group-hover:text-white">
                     <MessageCircle size={19} />
                   </div>
+
                   <div className="min-w-0">
-                    <p className="text-xs text-[#8A918D]">Direct Contact</p>
+                    <p className="text-xs text-[#8A918D]">
+                      Direct Contact
+                    </p>
+
                     <p className="mt-1 text-sm font-semibold text-[#171A1A]">
                       +91 6386612776
                     </p>
@@ -483,11 +587,15 @@ export default function Contact() {
                   href="mailto:sachindeveloper63@gmail.com"
                   className="group flex items-center gap-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6425E8] transition group-hover:bg-[#6425E8] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36] transition group-hover:bg-[#003B36] group-hover:text-white">
                     <Mail size={19} />
                   </div>
+
                   <div className="min-w-0">
-                    <p className="text-xs text-[#8A918D]">Email Address</p>
+                    <p className="text-xs text-[#8A918D]">
+                      Email Address
+                    </p>
+
                     <p className="mt-1 break-all text-sm font-semibold text-[#171A1A]">
                       sachindeveloper63@gmail.com
                     </p>
@@ -495,11 +603,15 @@ export default function Contact() {
                 </a>
 
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6425E8]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36]">
                     <Clock size={19} />
                   </div>
+
                   <div>
-                    <p className="text-xs text-[#8A918D]">Project Enquiries</p>
+                    <p className="text-xs text-[#8A918D]">
+                      Project Enquiries
+                    </p>
+
                     <p className="mt-1 text-sm font-semibold text-[#171A1A]">
                       Available for new projects
                     </p>
@@ -510,13 +622,15 @@ export default function Contact() {
               <div className="mt-auto pt-10">
                 <div className="rounded-2xl border border-[#E7EBE8] bg-[#F5F7F5] p-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#6425E8]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#003B36]">
                       <Globe size={19} />
                     </div>
+
                     <div>
                       <p className="text-sm font-bold text-[#171A1A]">
                         Working Worldwide
                       </p>
+
                       <p className="mt-1 text-xs text-[#696F70]">
                         Based in New Delhi, India
                       </p>
@@ -526,153 +640,164 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            {/* Right form panel */}
-            {/* Right form panel */}
-<motion.form
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.12 }}
-  variants={fadeRight}
-  onSubmit={handleSubmit}
-  className="flex h-full flex-col rounded-3xl border border-[#E7EBE8] bg-white p-5 shadow-[0_15px_45px_rgba(23,26,26,0.04)] sm:p-7 lg:p-8"
->
-  <div className="mb-6">
-    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6425E8]">
-      Project Enquiry
-    </span>
+            {/* RIGHT FORM PANEL */}
 
-    <h3 className="mt-2 text-2xl font-bold text-[#171A1A]">
-      Send Me a Message
-    </h3>
+            <motion.form
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.12 }}
+              variants={fadeRight}
+              onSubmit={handleSubmit}
+              className="flex h-full flex-col rounded-3xl border border-[#E7EBE8] bg-white p-5 shadow-[0_15px_45px_rgba(23,26,26,0.04)] sm:p-7 lg:p-8"
+            >
+              <div className="mb-6">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#003B36]">
+                  Project Enquiry
+                </span>
 
-    <p className="mt-2 text-sm leading-6 text-[#696F70]">
-      Fill out the form below and share your project requirements.
-    </p>
-  </div>
+                <h3 className="mt-2 text-2xl font-bold text-[#171A1A]">
+                  Send Me a Message
+                </h3>
 
-  <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-    <div>
-      <label
-        htmlFor="contact-name"
-        className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
-      >
-        Your Name *
-      </label>
-      <input
-        id="contact-name"
-        type="text"
-        name="name"
-        required
-        value={form.name}
-        onChange={handleChange}
-        placeholder="Enter your name"
-        className={inputClass}
-      />
-    </div>
+                <p className="mt-2 text-sm leading-6 text-[#696F70]">
+                  Fill out the form below and share your project requirements.
+                </p>
+              </div>
 
-    <div>
-      <label
-        htmlFor="contact-email"
-        className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
-      >
-        Email Address *
-      </label>
-      <input
-        id="contact-email"
-        type="email"
-        name="email"
-        required
-        value={form.email}
-        onChange={handleChange}
-        placeholder="Enter your email"
-        className={inputClass}
-      />
-    </div>
+              <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
 
-    <div>
-      <label
-        htmlFor="contact-phone"
-        className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
-      >
-        Phone Number *
-      </label>
-      <input
-        id="contact-phone"
-        type="tel"
-        name="phone"
-        required
-        value={form.phone}
-        onChange={handleChange}
-        placeholder="Enter your phone number"
-        className={inputClass}
-      />
-    </div>
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
+                  >
+                    Your Name *
+                  </label>
 
-    <div>
-      <label
-        htmlFor="contact-subject"
-        className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
-      >
-        Project Subject *
-      </label>
-      <input
-        id="contact-subject"
-        type="text"
-        name="subject"
-        required
-        value={form.subject}
-        onChange={handleChange}
-        placeholder="What is your project about?"
-        className={inputClass}
-      />
-    </div>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    required
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Enter your name"
+                    className={inputClass}
+                  />
+                </div>
 
-    <div className="sm:col-span-2">
-      <label
-        htmlFor="contact-message"
-        className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
-      >
-        Tell Us About Your Project *
-      </label>
-      <textarea
-        id="contact-message"
-        name="message"
-        required
-        rows={4}
-        value={form.message}
-        onChange={handleChange}
-        placeholder="Describe your project, requirements, and goals..."
-        className={`${inputClass} min-h-[110px] resize-y`}
-      />
-    </div>
-  </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
+                  >
+                    Email Address *
+                  </label>
 
-  <div className="pt-6">
-    <button
-      type="submit"
-      disabled={submitState.loading}
-      className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#171A1A] px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#6425E8] hover:shadow-lg hover:shadow-[#6425E8]/15 sm:w-auto"
-    >
-      {submitState.loading ? "Sending…" : "Send Message"}
-      <Send size={16} />
-    </button>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="Enter your email"
+                    className={inputClass}
+                  />
+                </div>
 
-    <p
-      className={`mt-3 text-sm ${
-        submitState.error ? "text-rose-600" : "text-[#07564E]"
-      }`}
-      role="status"
-    >
-      {submitState.message ||
-        "Your enquiry will be securely saved and sent to the website administrator."}
-    </p>
-  </div>
-</motion.form>
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
+                  >
+                    Phone Number *
+                  </label>
+
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    required
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="Enter your phone number"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
+                  >
+                    Project Subject *
+                  </label>
+
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    required
+                    value={form.subject}
+                    onChange={handleChange}
+                    placeholder="What is your project about?"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-2 block text-xs font-bold text-[#171A1A] sm:text-sm"
+                  >
+                    Tell Us About Your Project *
+                  </label>
+
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={4}
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Describe your project, requirements, and goals..."
+                    className={`${inputClass} min-h-[110px] resize-y`}
+                  />
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <button
+                  type="submit"
+                  disabled={submitState.loading}
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#003B36] px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#07564E] hover:shadow-lg hover:shadow-[#003B36]/15 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                >
+                  {submitState.loading ? "Sending…" : "Send Message"}
+                  <Send size={16} />
+                </button>
+
+                <p
+                  className={`mt-3 text-sm ${
+                    submitState.error
+                      ? "text-[#D7263D]"
+                      : "text-[#07564E]"
+                  }`}
+                  role="status"
+                >
+                  {submitState.message ||
+                    "Your enquiry will be securely saved and sent to the website administrator."}
+                </p>
+              </div>
+            </motion.form>
           </div>
         </div>
       </section>
 
-      {/* SERVICES CTA */}
+      {/* =====================================
+          SERVICES CTA
+      ===================================== */}
+
       <section className="bg-white px-5 py-20 sm:px-8 md:py-24">
         <motion.div
           initial="hidden"
@@ -681,15 +806,17 @@ export default function Contact() {
           variants={fadeUp}
           className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#E7EBE8] bg-[#F5F7F5] px-6 py-14 sm:px-12 sm:py-16"
         >
-          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#B7A1FF]/15 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#003B36]/10 blur-3xl" />
+
           <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#D7263D]/[0.06] blur-3xl" />
 
           <div className="relative mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#6425E8] shadow-sm">
+
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#003B36] shadow-sm">
               <Globe size={22} />
             </div>
 
-            <span className="mt-6 block text-xs font-bold uppercase tracking-[0.2em] text-[#6425E8]">
+            <span className="mt-6 block text-xs font-bold uppercase tracking-[0.2em] text-[#003B36]">
               Let's Work Together
             </span>
 
@@ -704,7 +831,7 @@ export default function Contact() {
 
             <Link
               to="/services"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#171A1A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#6425E8]"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#003B36] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#07564E]"
             >
               Explore Our Services
               <ArrowUpRight size={17} />
@@ -713,7 +840,10 @@ export default function Contact() {
         </motion.div>
       </section>
 
-      {/* FINAL CTA */}
+      {/* =====================================
+          FINAL CTA
+      ===================================== */}
+
       <section className="bg-[#F5F7F5] px-5 py-16 sm:px-8 md:py-20">
         <motion.div
           initial="hidden"
@@ -722,7 +852,8 @@ export default function Contact() {
           variants={fadeUp}
           className="mx-auto max-w-7xl rounded-3xl border border-[#E7EBE8] bg-white px-6 py-14 text-center shadow-[0_15px_45px_rgba(23,26,26,0.04)] sm:px-12 sm:py-16"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0ECFF] text-[#6425E8]">
+
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003B36]/10 text-[#003B36]">
             <Sparkles size={22} />
           </div>
 
@@ -739,7 +870,7 @@ export default function Contact() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href="#contact-form"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171A1A] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#6425E8]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#003B36] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#07564E]"
             >
               Get Started
               <ArrowUpRight size={17} />
@@ -747,7 +878,7 @@ export default function Contact() {
 
             <Link
               to="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E7EBE8] px-7 py-4 text-sm font-bold text-[#171A1A] transition hover:border-[#6425E8] hover:text-[#6425E8]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E7EBE8] px-7 py-4 text-sm font-bold text-[#171A1A] transition hover:border-[#003B36] hover:text-[#003B36]"
             >
               Our Services
               <ArrowRight size={17} />

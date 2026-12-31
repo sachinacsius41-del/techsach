@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/authRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
@@ -10,6 +11,9 @@ import uploadRoutes from "./routes/uploadRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import blogRoutes from "./routes/blogRoutes.js";
 
+import { verifyOrigin } from "./middleware/originMiddleware.js";
+import { adminWriteLimiter } from "./middleware/rateLimitMiddleware.js";
+
 import {
   notFound,
   errorHandler,
@@ -17,47 +21,94 @@ import {
 
 const app = express();
 
-const allowed = (
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
+const allowedOrigins = (
   process.env.CLIENT_URL || "http://localhost:5173"
 )
   .split(",")
-  .map((value) => value.trim());
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+app.disable("x-powered-by");
 
 app.use(helmet());
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowed.includes(origin)) {
+      // Requests without Origin are handled by the application.
+      if (!origin) return callback(null, false);
+
+      const normalizedOrigin = origin.replace(/\/$/, "");
+
+      if (allowedOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
 
-      return callback(new Error("Origin not allowed by CORS"));
+      return callback(new Error("Origin not allowed by CORS."));
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
 app.use(express.json({ limit: "20kb" }));
-app.use(express.urlencoded({ extended: true, limit: "20kb" }));
+
+app.use(
+  express.urlencoded({
+    extended: true,
+    limit: "20kb",
+  })
+);
+
+app.use(cookieParser());
+
+app.use((req, res, next) => {
+  const unsafeMethods = ["POST", "PUT", "PATCH", "DELETE"];
+
+  if (!unsafeMethods.includes(req.method)) {
+    return next();
+  }
+
+  return verifyOrigin(req, res, next);
+});
 
 app.get("/api/health", (req, res) => {
-  res.json({
+  res.status(200).json({
+    success: true,
     status: "ok",
     service: "TECHSACH API",
   });
 });
 
-// API Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/contact", contactRoutes);
-app.use("/api/projects", projectRoutes);
-app.use("/api/uploads", uploadRoutes);
-app.use("/api/categories", categoryRoutes);
-app.use("/api/blogs", blogRoutes);
+const limitAdminWrites = (req, res, next) => {
+  const writeMethods = ["POST", "PUT", "PATCH", "DELETE"];
 
-// Error Handling
+  if (!writeMethods.includes(req.method)) {
+    return next();
+  }
+
+  return adminWriteLimiter(req, res, next);
+};
+
+app.use("/api/auth", authRoutes);
+
+app.use("/api/contact", contactRoutes);
+
+app.use("/api/projects", limitAdminWrites, projectRoutes);
+
+app.use("/api/categories", limitAdminWrites, categoryRoutes);
+
+app.use("/api/blogs", limitAdminWrites, blogRoutes);
+
+app.use("/api/uploads", uploadRoutes);
+
 app.use(notFound);
+
 app.use(errorHandler);
 
 export default app;
