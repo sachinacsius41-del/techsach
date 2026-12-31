@@ -46,93 +46,111 @@ const C = {
 const services = [
   {
     number: "01",
-    title: "Business Website Development",
-    subtitle: "Build your digital identity",
+    title: "WordPress Business Website",
+    subtitle: "Build a professional online presence",
     description:
-      "Professional business websites designed to strengthen your online presence, build credibility, and attract more customers.",
+      "Professional WordPress websites for businesses, agencies, startups, and service providers. Easy-to-manage websites designed to build trust, showcase your services, and generate enquiries.",
     icon: BriefcaseBusiness,
     features: [
-      "Professional custom design",
-      "Responsive layouts",
-      "SEO-friendly structure",
+      "Custom WordPress website design",
+      "Elementor page builder integration",
+      "Home, About, Services & Contact pages",
+      "Admin dashboard and content management",
+      "Contact forms and enquiry management",
+      "SEO-friendly and mobile-responsive design",
     ],
     color: C.teal,
-    tag: "Business",
+    tag: "WordPress Business",
   },
   {
     number: "02",
-    title: "E-Commerce Development",
-    subtitle: "Turn visitors into customers",
+    title: "WooCommerce E-Commerce Website",
+    subtitle: "Launch and manage your online store",
     description:
-      "Modern online stores with product management, shopping experiences, and essential e-commerce functionality.",
+      "Complete WooCommerce-powered online stores with product management, shopping cart, checkout, payment integration, and an easy-to-use administration system to manage your business.",
     icon: ShoppingBag,
     features: [
-      "Product and inventory management",
-      "Shopping cart and checkout",
-      "Payment integration",
+      "Product, category and inventory management",
+      "Product variations, sizes and attributes",
+      "Shopping cart and secure checkout",
+      "Payment gateway and shipping integration",
+      "Order, customer and coupon management",
+      "WooCommerce admin dashboard and sales reports",
     ],
     color: C.purple,
-    tag: "E-Commerce",
+    tag: "WooCommerce",
   },
   {
     number: "03",
-    title: "Portfolio Website",
-    subtitle: "Showcase what makes you different",
+    title: "MERN Stack Website Development",
+    subtitle: "Powerful full-stack web solutions",
     description:
-      "Creative portfolio websites that showcase your work, highlight your expertise, and help you attract potential clients.",
-    icon: Layers3,
+      "Custom full-stack websites and web applications built using MongoDB, Express.js, React.js and Node.js. Designed with dynamic functionality, secure authentication, database integration, and dedicated admin management.",
+    icon: Code2,
     features: [
-      "Personal branding",
-      "Project showcase",
-      "Modern visual layouts",
+      "MongoDB database and API integration",
+      "React.js responsive frontend development",
+      "Node.js and Express.js backend development",
+      "User authentication and role-based access",
+      "Custom admin dashboard and CRUD operations",
+      "Payment integration and real-time functionality",
     ],
     color: C.red,
-    tag: "Creative",
+    tag: "Full-Stack Development",
   },
   {
     number: "04",
-    title: "Landing Page Development",
-    subtitle: "Make every visit count",
+    title: "High-Converting Landing Page",
+    subtitle: "Turn visitors into potential customers",
     description:
-      "Focused landing pages designed to communicate your offer, generate leads, and support your marketing campaigns.",
+      "Modern, strategically designed landing pages that communicate your value, highlight your services, and guide visitors towards taking action. Ideal for marketing campaigns, products, businesses, and lead generation.",
     icon: LayoutTemplate,
     features: [
-      "Conversion-focused design",
-      "Clear calls to action",
-      "Performance optimization",
+      "Conversion-focused page structure",
+      "Compelling hero section and clear messaging",
+      "Strategic call-to-action buttons",
+      "Lead capture and contact forms",
+      "Customer testimonials and trust sections",
+      "Fast loading, responsive and SEO-friendly design",
     ],
     color: C.teal,
-    tag: "Marketing",
+    tag: "Landing Pages",
   },
   {
     number: "05",
-    title: "WordPress Development",
-    subtitle: "Flexible websites made simple",
+    title: "Portfolio Website Development",
+    subtitle: "Showcase your work professionally",
     description:
-      "Custom WordPress websites and Elementor experiences tailored to your business requirements and goals.",
-    icon: Globe2,
+      "Creative and professional portfolio websites for developers, freelancers, designers, agencies, and professionals. Present your projects, experience, skills, and achievements through a memorable digital identity.",
+    icon: Layers3,
     features: [
-      "Custom WordPress websites",
-      "Elementor development",
-      "WooCommerce solutions",
+      "Personal and professional branding",
+      "Modern homepage and introduction",
+      "Project showcase and case studies",
+      "Skills, experience and achievements",
+      "Contact form and social media integration",
+      "Responsive layouts and smooth animations",
     ],
     color: C.purple,
-    tag: "WordPress",
+    tag: "Personal Branding",
   },
   {
     number: "06",
-    title: "Web Application Development",
-    subtitle: "Bring complex ideas to life",
+    title: "Website Redesign & Optimization",
+    subtitle: "Transform your existing website",
     description:
-      "Modern web applications built with React and other technologies for smooth functionality and scalable experiences.",
-    icon: Code2,
+      "Improve your existing website with a modern visual identity, better user experience, responsive layouts, improved performance, and technical enhancements that help your business make a stronger impression.",
+    icon: MonitorSmartphone,
     features: [
-      "React development",
-      "Custom functionality",
-      "Scalable architecture",
+      "Modern UI and UX redesign",
+      "Mobile and tablet responsiveness",
+      "Website speed and performance improvements",
+      "Navigation and content structure improvements",
+      "SEO and technical optimization",
+      "Bug fixing and functionality improvements",
     ],
     color: C.red,
-    tag: "Development",
+    tag: "Website Improvement",
   },
 ];
 
@@ -344,13 +362,17 @@ function SectionHeading({
 
 function ServiceCard({ service }) {
   const Icon = service.icon;
+  const [expanded, setExpanded] = useState(false);
+  const visibleFeatures = expanded
+    ? service.features
+    : service.features.slice(0, 3);
 
   return (
     <StaggerItem>
       <motion.article
-        whileHover={{ y: -8 }}
+        whileHover={{ y: -6 }}
         transition={{ duration: 0.3, ease }}
-        className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-[26px] border border-[#E7EBE8] bg-white p-6 transition-colors duration-300 hover:border-[#003B36]/30 hover:shadow-[0_22px_65px_rgba(0,59,54,0.09)] sm:p-7"
+        className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#E7EBE8] bg-white p-6 transition-all duration-300 hover:border-[#003B36]/30 hover:shadow-[0_22px_65px_rgba(0,59,54,0.09)] sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
@@ -373,7 +395,7 @@ function ServiceCard({ service }) {
           </span>
         </div>
 
-        <div className="relative mt-7">
+        <div className="relative mt-6">
           <span
             className="text-[10px] font-bold uppercase tracking-[0.2em]"
             style={{ color: service.color }}
@@ -381,7 +403,7 @@ function ServiceCard({ service }) {
             {service.tag}
           </span>
 
-          <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-[#171A1A]">
+          <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-[#171A1A] transition-colors duration-300 group-hover:text-[#003B36]">
             {service.title}
           </h3>
 
@@ -389,16 +411,16 @@ function ServiceCard({ service }) {
             {service.subtitle}
           </p>
 
-          <p className="mt-4 text-sm leading-7 text-[#696F70]">
+          <p className="mt-3 text-sm leading-6 text-[#696F70]">
             {service.description}
           </p>
         </div>
 
-        <div className="relative mt-6 space-y-3">
-          {service.features.map((feature) => (
-            <div key={feature} className="flex items-center gap-3">
+        <div className="relative mt-5 space-y-3">
+          {visibleFeatures.map((feature) => (
+            <div key={feature} className="flex items-start gap-3">
               <span
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                 style={{
                   backgroundColor: `${service.color}12`,
                   color: service.color,
@@ -406,12 +428,29 @@ function ServiceCard({ service }) {
               >
                 <CheckCircle2 size={13} />
               </span>
-              <span className="text-xs text-[#626B67]">{feature}</span>
+              <span className="text-xs leading-5 text-[#626B67]">{feature}</span>
             </div>
           ))}
         </div>
 
-        <div className="relative mt-auto pt-7">
+        {service.features.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((current) => !current)}
+            aria-expanded={expanded}
+            className="relative mt-4 inline-flex w-fit items-center gap-2 text-xs font-bold text-[#6425E8] transition-colors hover:text-[#003B36]"
+          >
+            {expanded ? "Show less" : "Show more"}
+            <ChevronRight
+              size={14}
+              className={`transition-transform duration-300 ${
+                expanded ? "-rotate-90" : "rotate-90"
+              }`}
+            />
+          </button>
+        )}
+
+        <div className="relative mt-auto pt-6">
           <div className="mb-5 h-px bg-[#E7EBE8] transition-colors group-hover:bg-[#003B36]/20" />
 
           <Link
@@ -627,7 +666,7 @@ export default function Services() {
               </Link>
             </motion.div>
 
-            <motion.div
+       <motion.div
   variants={{
     hidden: { opacity: 0 },
     visible: {
@@ -635,7 +674,7 @@ export default function Services() {
       transition: { duration: 0.8, ease },
     },
   }}
-  className="mt-12 flex flex-col gap-3 border-t border-[#003B36]/10 pt-6 sm:mt-14 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-4 sm:pt-7"
+  className="mt-12 flex flex-col items-center justify-center gap-3 border-t border-[#003B36]/10 pt-6 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-5 sm:pt-7"
 >
   {[
     "Thoughtful Design",
@@ -644,7 +683,7 @@ export default function Services() {
   ].map((item) => (
     <div
       key={item}
-      className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#003B36]/10 bg-white/80 px-4 py-3 text-center text-xs font-medium text-[#696F70] shadow-sm sm:w-auto sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"
+      className="flex w-[260px] items-center justify-center gap-3 rounded-xl border border-[#003B36]/10 bg-white/80 px-4 py-3 text-center text-xs font-medium text-[#696F70] shadow-sm sm:w-[230px]"
     >
       <CheckCircle2
         size={16}

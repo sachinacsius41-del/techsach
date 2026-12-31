@@ -289,13 +289,18 @@ export default function Footer() {
               +91 6386612776
             </a>
 
-            <a
-              href="tel:+916306413314"
-              className="group inline-flex items-center gap-2 rounded-lg border border-[#E7EBE8] bg-[#EDF4F1] px-3 py-2 text-[11px] text-[#696F70] transition-all duration-300 hover:border-[#B7CEC4] hover:bg-[#DCEBE4] hover:text-[#003B36]"
-            >
-              <Phone size={14} className="text-[#D7263D] transition group-hover:text-[#003B36]" />
-              +91 6306413314
-            </a>
+ <a
+  href="https://wa.me/916306413314"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group inline-flex items-center gap-2 rounded-lg border border-[#E7EBE8] bg-[#EDF4F1] px-3 py-2 text-[11px] text-[#696F70] transition-all duration-300 hover:border-[#B7CEC4] hover:bg-[#DCEBE4] hover:text-[#003B36]"
+>
+  <MessageCircle
+    size={14}
+    className="text-[#20A464] transition group-hover:text-[#003B36]"
+  />
+  +91 6306413314
+</a>
 
             <div className="inline-flex items-center gap-2 rounded-lg border border-[#E7EBE8] bg-[#EDF4F1] px-3 py-2 text-[11px] text-[#696F70] transition-all duration-300 hover:border-[#B7CEC4] hover:bg-[#DCEBE4] hover:text-[#003B36]">
               <MapPin size={14} className="text-[#D7263D]" />

@@ -579,24 +579,42 @@ export default function Contact() {
 
               <div className="mt-8 space-y-6">
 
+            <a
+  href="tel:+916386612776"
+  className="group flex min-w-0 items-center gap-4"
+>
+  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36] transition group-hover:bg-[#003B36] group-hover:text-white">
+    <Phone size={19} />
+  </div>
+
+  <div className="min-w-0">
+    <p className="text-xs text-[#858B89]">
+      Direct Contact
+    </p>
+
+    <p className="mt-1 text-sm font-semibold text-[#171A1A]">
+      +91 6386612776
+    </p>
+  </div>
+</a>
+
                 <a
-                  href="tel:+916386612776"
-                  className="group flex min-w-0 items-center gap-4"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36] transition group-hover:bg-[#003B36] group-hover:text-white">
-                    <MessageCircle size={19} />
-                  </div>
+  href="https://wa.me/916306413314"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group flex min-w-0 items-center gap-4"
+>
+  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#003B36]/10 text-[#003B36] transition group-hover:bg-[#003B36] group-hover:text-white">
+    <MessageCircle size={19} />
+  </div>
 
-                  <div className="min-w-0">
-                    <p className="text-xs text-[#858B89]">
-                      Direct Contact
-                    </p>
-
-                    <p className="mt-1 text-sm font-semibold text-[#171A1A]">
-                      +91 6386612776
-                    </p>
-                  </div>
-                </a>
+  <div className="min-w-0">
+    <p className="text-xs text-[#858B89]">WhatsApp</p>
+    <p className="mt-1 text-sm font-semibold text-[#171A1A]">
+      +91 6306413314
+    </p>
+  </div>
+</a>
 
                 <a
                   href="mailto:sachindeveloper63@gmail.com"
