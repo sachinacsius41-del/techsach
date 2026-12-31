@@ -365,7 +365,7 @@ function Home() {
         </span>
 
         <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#003B36] sm:text-[11px] sm:tracking-[0.16em]">
-          Independent Web Developer
+          Independent Full-Stack Developer
         </span>
       </motion.div>
 
