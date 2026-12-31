@@ -1,16 +1,25 @@
 
 import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  X,
+  House,
+  UserRound,
+  BriefcaseBusiness,
+  FolderKanban,
+  BookOpen,
+  Mail,
+} from "lucide-react";
 import logo from "../../assets/dark-logo.png";
 
 const links = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Services", to: "/services" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Blog", to: "/blog" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", to: "/", icon: House },
+  { label: "About", to: "/about", icon: UserRound },
+  { label: "Services", to: "/services", icon: BriefcaseBusiness },
+  { label: "Portfolio", to: "/portfolio", icon: FolderKanban },
+  { label: "Blog", to: "/blog", icon: BookOpen },
+  { label: "Contact", to: "/contact", icon: Mail },
 ];
 
 export default function MobileMenu({
@@ -137,19 +146,19 @@ export default function MobileMenu({
         }`}
       >
         {/* FULL LOGO HEADER */}
-        <div className="relative shrink-0 border-b border-[#E8EAE5] bg-gradient-to-b from-white to-[#F8F7F3] px-4 py-2.5">
+        <div className="relative shrink-0 border-b border-[#E8EAE5] bg-gradient-to-b from-white to-[#F8F7F3] px-4 py-1">
           <div className="flex items-center justify-center">
             <Link
               to="/"
               onClick={handleClose}
               tabIndex={open ? 0 : -1}
               aria-label="TECHSACH home"
-              className="flex h-[75px] flex-1 items-center justify-center"
+              className="flex h-[80px] flex-1 items-center justify-center"
             >
               <img
                 src={logo}
                 alt="TECHSACH"
-                className="h-[72px] w-auto max-w-[240px] object-contain"
+                className="h-[100px] w-auto max-w-[300px] object-contain"
               />
             </Link>
 
@@ -189,9 +198,6 @@ export default function MobileMenu({
               style={{ animationDelay: "180ms" }}
             >
               <span className="h-px flex-1 border-t border-dashed border-[#003B36]/20" />
-
-              
-
               <span className="h-px flex-1 border-t border-dashed border-[#003B36]/20" />
             </div>
 
@@ -200,58 +206,60 @@ export default function MobileMenu({
               aria-label="Mobile navigation"
               className="grid grid-cols-2 gap-2"
             >
-              {links.map((item, index) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === "/"}
-                  onClick={handleClose}
-                  tabIndex={open ? 0 : -1}
-                  className={({ isActive }) =>
-                    `bottom-receipt-item group relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border px-3 py-3 transition-all duration-300 ${
-                      isActive
-                        ? "border-[#003B36]/20 bg-[#003B36] text-white shadow-[0_5px_18px_rgba(0,59,54,0.12)]"
-                        : "border-[#E7EBE8] bg-white/80 text-[#343B3A] hover:border-[#003B36]/25 hover:bg-[#EDF4F1] hover:text-[#003B36]"
-                    }`
-                  }
-                  style={{
-                    animationDelay: `${250 + index * 75}ms`,
-                  }}
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span className="flex min-w-0 items-center gap-2">
+              {links.map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === "/"}
+                    onClick={handleClose}
+                    tabIndex={open ? 0 : -1}
+                    className={({ isActive }) =>
+                      `bottom-receipt-item group relative flex min-w-0 items-center gap-2.5 overflow-hidden rounded-xl border px-3 py-3.5 transition-all duration-300 ${
+                        isActive
+                          ? "border-[#003B36]/20 bg-[#003B36] text-white shadow-[0_5px_18px_rgba(0,59,54,0.12)]"
+                          : "border-[#E7EBE8] bg-white/80 text-[#343B3A] hover:border-[#003B36]/25 hover:bg-[#EDF4F1] hover:text-[#003B36]"
+                      }`
+                    }
+                    style={{
+                      animationDelay: `${250 + index * 75}ms`,
+                    }}
+                  >
+                    {({ isActive }) => (
+                      <>
                         <span
-                          className={`shrink-0 font-mono text-[9px] ${
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${
                             isActive
-                              ? "text-[#FFB1B8]"
-                              : "text-[#A1AAA5] group-hover:text-[#D7263D]"
+                              ? "bg-white/10 text-[#FFB1B8]"
+                              : "bg-[#F0F3EF] text-[#003B36] group-hover:bg-[#DCEBE4] group-hover:text-[#D7263D]"
                           }`}
                         >
-                          {String(index + 1).padStart(2, "0")}
+                          <Icon size={18} strokeWidth={1.8} />
                         </span>
 
-                        <span className="truncate text-xs font-semibold tracking-wide">
+                        <span className="min-w-0 flex-1 truncate text-xs font-semibold tracking-wide">
                           {item.label}
                         </span>
-                      </span>
 
-                      <ArrowUpRight
-                        size={15}
-                        className={`shrink-0 transition-all duration-300 ${
-                          isActive
-                            ? "text-white"
-                            : "text-[#9AA39E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D7263D]"
-                        }`}
-                      />
+                        <ArrowUpRight
+                          size={15}
+                          className={`shrink-0 transition-all duration-300 ${
+                            isActive
+                              ? "text-white"
+                              : "text-[#9AA39E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D7263D]"
+                          }`}
+                        />
 
-                      {isActive && (
-                        <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#FF8994]" />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              ))}
+                        {isActive && (
+                          <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#FF8994]" />
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                );
+              })}
             </nav>
 
             {/* SOCIAL LINKS */}
@@ -272,7 +280,7 @@ export default function MobileMenu({
 
                 <div className="flex shrink-0 items-center gap-2">
                   {socialLinks.map((social) => {
-                    const Icon = social.icon;
+                    const SocialIcon = social.icon;
 
                     return (
                       <a
@@ -288,7 +296,7 @@ export default function MobileMenu({
                           color: social.color,
                         }}
                       >
-                        {Icon && <Icon size={15} />}
+                        {SocialIcon && <SocialIcon size={15} />}
                       </a>
                     );
                   })}
