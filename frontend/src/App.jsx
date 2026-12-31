@@ -1,5 +1,6 @@
 
 import { Routes, Route, Link } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 
 import MainLayout from "./components/layout/MainLayout";
 
@@ -43,22 +44,27 @@ export default function App() {
   useLenis();
 
   return (
-    <Routes>
-      {/* ADMIN */}
-      <Route path="/admin/*" element={<Admin />} />
+    <>
+      <Routes>
+        {/* ADMIN */}
+        <Route path="/admin/*" element={<Admin />} />
 
-      {/* PUBLIC WEBSITE */}
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogDetails />} />
-        <Route path="/contact" element={<Contact />} />
+        {/* PUBLIC WEBSITE */}
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogDetails />} />
+          <Route path="/contact" element={<Contact />} />
 
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+
+      {/* VERCEL WEB ANALYTICS */}
+      <Analytics />
+    </>
   );
 }
